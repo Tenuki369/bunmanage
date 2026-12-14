@@ -68,6 +68,12 @@ const productData={
 const intakeProducts=['capital','logistics','specialist'];
 let pendingFamilyCount=0;
 let previousPersona='capital';
+let deliveryDraft=null;
+let deliveryConfig=null;
+let challengeScript=null;
+let challengeId=null;
+let sending=false;
+
 const get=id=>document.getElementById(id);
 const fields=()=>[...document.querySelectorAll('input[name="subsystem"]')];
 function syncPrimaryProduct(){
@@ -88,6 +94,8 @@ function clearDraft(){
   const draft=get('briefDraft');
   if(!draft || draft.hidden)return;
   draft.hidden=true;
+  deliveryDraft=null;
+  if(challengeId!==null){window.turnstile?.remove(challengeId);challengeId=null}
   get('briefText').value='';
   get('openBriefEmail').removeAttribute('href');
   setText('briefStatus','Your answers changed. Prepare the brief again for an updated draft.');
@@ -228,6 +236,10 @@ function updateIntake(){
       'Recommended tier: '+tier.name+' at '+tier.price+' / mo launch'
     ].map(item=>'<li>'+item+'</li>').join('');
   }
+  if(document.body.dataset.product==='capital' && document.querySelector('[data-domain-switch]')){
+    const params=new URLSearchParams({product:persona,products:subs.join(','),volume:String(volume),stack:String(currentStack.selectedIndex)});
+    document.querySelectorAll('[data-home-access-link]').forEach(link=>{link.href='/intake?'+params.toString()});
+  }
   updatePricing();
 }
 function initPricingFromQuery(){
@@ -250,10 +262,16 @@ function initIntakeFromQuery(){
   const volume=hint ? queryInteger(params,'volume',100) : null;
   const range=document.getElementById('volumeRange');
   if(volume!==null && range)range.value=String(volume);
+  const exact=(params.get('products')||'').split(',');
+  const exactProducts=hint && product && exact.length<=3 && new Set(exact).size===exact.length
+    && exact.every(intakeProduct) && exact.includes(product) ? exact : null;
+  const stackIndex=params.get('stack');
+  const currentStack=get('currentStack');
+  if(hint && currentStack && /^[0-3]$/.test(stackIndex??''))currentStack.selectedIndex=Number(stackIndex);
   if(product || families!==null){
-    intakeInputs.forEach(input=>{input.checked=families===3 || input.value===intakePersona.value});
+    intakeInputs.forEach(input=>{input.checked=exactProducts ? exactProducts.includes(input.value) : families===3 || input.value===intakePersona.value});
   }
-  pendingFamilyCount=families===2 ? 2 : 0;
+  pendingFamilyCount=!exactProducts && families===2 ? 2 : 0;
   syncPrimaryProduct();
 }
 function prepareBrief(event){
@@ -265,7 +283,7 @@ function prepareBrief(event){
   if(!intakePersona || !volumeRange || !currentStack || !event.currentTarget.reportValidity())return;
   const subs=selectedSubsystems();
   const volume=Number(volumeRange.value);
-  if(pendingFamilyCount>subs.length)return;
+  if(sending || pendingFamilyCount>subs.length)return;
   const tier=tierFor(Math.max(1,subs.length),volume);
   const body=[
     'Hi BunManage team,',
@@ -284,8 +302,102 @@ function prepareBrief(event){
   get('briefText').value=body;
   get('openBriefEmail').href='mailto:hello@bunmanage.com?subject='+encodeURIComponent('Early Access Configuration - BunManage')+'&body='+encodeURIComponent(body);
   get('briefDraft').hidden=false;
+  get('sendEnquiry').hidden=true;
+  setText('draftInstructions','Nothing has been sent. Open a draft in your email app, or copy it into webmail for hello@bunmanage.com.');
+  if(window.crypto?.randomUUID){
+    const fields={email:email.value,product:intakePersona.value,products:subs,stack:currentStack.value,volume};
+    const prior=deliveryDraft;
+    deliveryDraft={fields,requestId:JSON.stringify(prior?.fields)===JSON.stringify(fields)?prior.requestId:crypto.randomUUID()};
+    const currentDraft=deliveryDraft;
+    loadDeliveryConfig().then(config=>{
+      if(!config?.available || currentDraft!==deliveryDraft || get('briefDraft').hidden)return;
+      get('sendEnquiry').hidden=false;
+      setText('draftInstructions','Nothing has been sent. Send this request here, or use the email and copy options below.');
+    });
+  }
   setText('briefStatus','Your draft is ready. Nothing has been sent.');
   get('openBriefEmail').focus();
+}
+function loadDeliveryConfig(){
+  if(!deliveryConfig){
+    deliveryConfig=fetch('/api/enquiry',{headers:{Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6000)})
+      .then(response=>response.ok?response.json():null)
+      .catch(()=>null);
+  }
+  return deliveryConfig;
+}
+function loadChallenge(){
+  if(window.turnstile)return Promise.resolve(window.turnstile);
+  if(!challengeScript){
+    challengeScript=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async=true;
+      const timer=setTimeout(()=>{script.remove();reject(new Error('verification_timeout'))},10000);
+      script.onload=()=>{clearTimeout(timer);window.turnstile?resolve(window.turnstile):reject(new Error('verification_unavailable'))};
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('verification_unavailable'))};
+      document.head.append(script);
+    }).catch(error=>{challengeScript=null;throw error});
+  }
+  return challengeScript;
+}
+function sendEnquiry(){
+  if(sending || !deliveryDraft)return;
+  const draft=deliveryDraft;
+  const button=get('sendEnquiry');
+  const controls=[...get('intakeForm').elements];
+  const disabled=controls.map(control=>control.disabled);
+  controls.forEach(control=>{control.disabled=true});
+  button.disabled=true;
+  sending=true;
+  let finished=false;
+  let requested=false;
+  const finish=(status,submitted=false)=>{
+    if(finished)return;
+    finished=true;
+    sending=false;
+    controls.forEach((control,index)=>{control.disabled=disabled[index]});
+    button.disabled=false;
+    if(challengeId!==null){window.turnstile?.remove(challengeId);challengeId=null}
+    if(submitted){
+      deliveryDraft=null;
+      get('briefDraft').hidden=true;
+      get('briefText').value='';
+      get('openBriefEmail').removeAttribute('href');
+      get('sendEnquiry').hidden=true;
+    }
+    setText('briefStatus',status);
+    get('briefStatus').focus();
+  };
+  setText('briefStatus','Starting the spam check. Complete it if prompted.');
+  Promise.all([loadDeliveryConfig(),loadChallenge()]).then(([config,widget])=>{
+    if(!config?.available || !config.siteKey)throw Error('disabled');
+    challengeId=widget.render('#enquiryChallenge',{
+      sitekey:config.siteKey, action:'send_enquiry', appearance:'interaction-only',
+      callback:async token=>{
+        if(finished || requested)return;
+        requested=true;
+        setText('briefStatus','Sending your enquiry…');
+        try{
+          const response=await fetch('/api/enquiry',{
+            method:'POST',
+            headers:{'Content-Type':'application/json',Accept:'application/json'},
+            body:JSON.stringify({...draft.fields,requestId:draft.requestId,token,website:get('enquiryWebsite').value}),
+            signal:AbortSignal.timeout(14000),
+          });
+          const result=await response.json();
+          if(response.status===202 && result.accepted===true && result.reference===draft.requestId){
+            finish('Request submitted. Reference: '+result.reference+'.',true);
+          }else{
+            finish('We couldn’t confirm submission. Try again, or use the email options below.');
+          }
+        }catch{finish('We couldn’t confirm submission. Try again, or use the email options below.')}
+      },
+      'error-callback':()=>{if(!requested)finish('The spam check couldn’t load. Try again or use the email options below.')},
+      'expired-callback':()=>{if(!requested)finish('The spam check expired. Try again or use the email options below.')},
+      'timeout-callback':()=>{if(!requested)finish('The spam check timed out. Try again or use the email options below.')},
+    });
+  }).catch(()=>finish('The spam check couldn’t load. Try again or use the email options below.'));
 }
 async function copyBrief(){
   const field=get('briefText');
@@ -328,6 +440,7 @@ function init(){
   if(priceVolume)priceVolume.addEventListener('input',updatePricing);
   get('intakeForm')?.addEventListener('submit',prepareBrief);
   get('copyBrief')?.addEventListener('click',copyBrief);
+  get('sendEnquiry')?.addEventListener('click',sendEnquiry);
   get('email')?.addEventListener('input',clearDraft);
   get('useOneFamily')?.addEventListener('click',()=>{pendingFamilyCount=0;updateIntake();get('prepareBrief')?.focus()});
   document.querySelectorAll('.customer-menu,.product-menu').forEach(menu=>{

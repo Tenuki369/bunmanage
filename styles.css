@@ -516,3 +516,13 @@ input[name="subsystem"]:disabled{opacity:.8}
 @media(max-width:760px){.brand-page .hero-actions,.brand-page .action-row{align-items:flex-start;flex-direction:column}.brand-page .access-hero .metric-row{display:none}}
 .brand-page{--danger:#ff94a0}
 .brand-page fieldset.question{min-inline-size:0;margin-inline:0;padding-inline:0;border:0;border-bottom:1px solid var(--line)}
+
+.company-section{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:var(--bm-paper);color:#171615}
+.company-section h2{color:#171615;letter-spacing:-.05em}
+.company-section p:not(.bm-kicker){color:#554c44;margin-bottom:14px;font-size:17px;line-height:1.6}
+.company-section .bm-kicker,.company-section .bm-text-link{color:#8a3f22}
+.company-section a:focus-visible{outline-color:#8a3f22}
+#about{scroll-margin-top:88px}
+#enquiryChallenge:empty{display:none}
+#briefStatus:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){.company-section{grid-template-columns:1fr;gap:14px}}
