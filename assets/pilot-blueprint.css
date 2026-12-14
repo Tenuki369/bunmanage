@@ -1,0 +1,6 @@
+.pilot-blueprint { margin-top: 1.3rem; padding: 1.2rem; border:1px solid #866b58; scroll-margin: 5rem; }
+.pilot-blueprint h4 { margin:0 0 .4rem; }
+.pilot-blueprint ol { display:grid; gap:.6rem; padding-inline-start:1.5rem; margin-block:.8rem; }
+.pilot-blueprint input { display:block; width:100%; margin-block:.4rem .8rem; }
+.pilot-blueprint input[hidden] { display:none; }
+.pilot-blueprint button:disabled { opacity:.65; cursor:not-allowed; }

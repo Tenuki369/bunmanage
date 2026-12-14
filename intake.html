@@ -16,6 +16,7 @@
 <link rel="canonical" href="https://www.bunmanage.com/intake">
 <link rel="icon" href="/assets/bun-ligature.png">
 <link rel="stylesheet" href="/styles.css?v=network-2026-12-evidence">
+<link rel="stylesheet" href="/assets/pilot-blueprint.css">
 </head>
 <body class="brand-home brand-page access-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -92,6 +93,16 @@
           <ul class="brief-list" id="briefList"></ul>
           <button class="bm-button full" type="submit" id="prepareBrief" disabled form="intakeForm">Preview my brief</button>
           <p class="note" id="briefStatus" tabindex="-1" role="status">Build and copy your brief without entering an email. Nothing is sent automatically.</p>
+          <section class="pilot-blueprint" id="pilot-blueprint" aria-labelledby="blueprintTitle" hidden>
+            <p class="eyebrow">Shareable planning draft · <span id="blueprintEstimate">Starter estimate</span></p>
+            <h4 id="blueprintTitle">Suggested pilot review checks</h4>
+            <p class="note">Review these suggestions with your team. BunManage does not enforce them. The shared link shows your workflow, value band, and system choice, not your email.</p>
+            <ol id="blueprintChecks"></ol>
+            <label for="blueprintLink">Shareable blueprint link</label>
+            <input id="blueprintLink" readonly>
+            <button class="btn dark" id="copyBlueprintLink" type="button">Copy shareable brief link</button>
+            <p class="note" id="blueprintStatus" role="status"></p>
+          </section>
           <div id="briefDraft" class="brief-draft" hidden>
           <p id="draftInstructions">Nothing has been sent. Open a draft in your email app, or copy it into webmail for <strong>hello@bunmanage.com</strong>.</p>
           <p class="note">If you send this, we use the details to respond. Do not include account numbers, credentials, or customer records.</p>
@@ -112,5 +123,7 @@
   <span>Bains Fund Management LLC · Early access</span>
 </footer>
 <script src="/app.js?v=network-2026-12-evidence"></script>
+<script src="/assets/pilot-analytics.js"></script>
+<script src="/assets/pilot-blueprint.js"></script>
 </body>
 </html>
