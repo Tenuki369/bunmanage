@@ -264,6 +264,7 @@ function updateIntake(){
     const params=new URLSearchParams({product:persona,families:String(verticalCount),volume:String(volume),stack:String(currentStack.selectedIndex)});
     if(!needsAnotherFamily)params.set('products',subs.join(','));
     pricingReturn.forEach(link=>{link.href='/pricing?'+params.toString()});
+    document.documentElement.classList.remove('intake-pricing-pending');
   }
   if(document.body.dataset.product==='capital' && document.querySelector('[data-domain-switch]')){
     const params=new URLSearchParams({product:persona,products:subs.join(','),volume:String(volume),stack:String(currentStack.selectedIndex)});

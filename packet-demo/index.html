@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample Packet Walkthrough | BunManage</title>
+<link rel="stylesheet" href="/styles.css?v=network-2026-12-combined">
+<style>
+.packet-wrap{max-width:48rem;margin:auto;padding:clamp(1rem,4vw,3rem) 1rem}
+.packet-wrap button{font:inherit;padding:.6rem;background:#f6ede0;color:#181615;border:2px solid transparent;border-radius:.35rem;margin:.2rem;cursor:pointer}
+.packet-wrap button[aria-pressed=true]{background:#ffbe91;border-color:#ac603f}
+.packet-wrap :is(button,summary,input):focus-visible{outline:3px solid #ffbe91;outline-offset:3px}
+.packet-wrap section{padding:1rem;margin:1rem 0;border:1px solid #ae9384;border-radius:.5rem}
+.packet-wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}.packet-wrap li{margin:.35rem 0}
+</style>
+</head>
+<body class="brand-home brand-page"><a class="skip-link" href="#main">Skip to content</a><header class="bm-header public-header" data-site-shell="network-2026-12-combined">
+  <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
+  <nav class="bm-nav public-nav" aria-label="Primary navigation">
+    <details class="product-menu">
+      <summary>Products</summary>
+      <div class="product-menu-panel"><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a></div>
+    </details>
+    <a href="/#platform">Examples</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/#about">Company</a>
+  </nav>
+  <div class="bm-header-actions">
+    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Build a pilot brief</a></nav></details>
+    <a href="/intake" class="bm-button bm-button-small header-primary">Build a pilot brief</a>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="packet-wrap">
+<p>BunManage · Fictional examples only</p>
+<h1>Inspect a sample handoff packet</h1>
+<p>Choose one bundled example. This demo does not accept uploads, verify evidence, provision a workspace, or send data.</p>
+<div aria-label="Choose a sample" role="group">
+<button type="button" data-sample="freight" aria-pressed="false">Rate confirmation + delivery proof</button>
+<button type="button" data-sample="invoice" aria-pressed="false">Vendor invoice</button>
+<button type="button" data-sample="milestone" aria-pressed="false">Change order</button>
+</div>
+<p role="status" id="packet-status"></p>
+<section aria-labelledby="packet-title" id="packet-result" hidden>
+<h2 id="packet-title"></h2>
+<p id="packet-owner"></p>
+<ul id="packet-lines"></ul>
+<p id="packet-total"></p>
+<p id="packet-evidence"></p>
+<ul id="packet-checks"></ul>
+<details><summary>See the fictional source</summary><pre id="packet-source"></pre></details>
+</section>
+<section aria-labelledby="checklist-title">
+<h2 id="checklist-title">Practice checklist</h2>
+<p>These choices stay in this page only. No account is created.</p>
+<ul>
+<li><label><input type="checkbox"> Pick a workflow</label></li>
+<li><label><input type="checkbox"> Review the missing evidence</label></li>
+<li><label><input type="checkbox"> Name the decision owner</label></li>
+<li><label><input type="checkbox"> Agree the next review step</label></li>
+</ul>
+</section>
+</main><footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-combined">
+  <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Build a pilot brief</a><a href="/integrations">Systems</a><a href="/trust">Trust</a><a href="/packet-demo/" aria-current="page">Packet walkthrough</a></nav>
+  <span>Bains Fund Management LLC · Early access</span>
+</footer>
+<script src="/app.js?v=network-2026-12-combined"></script>
+<script src="/packet-demo/samples.js" defer></script>
+<script src="/packet-demo/demo.js" defer></script>
+</body>
+</html>

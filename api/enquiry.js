@@ -19,7 +19,7 @@ const LIMIT = 4096;
 function settings(env) {
   const from = env.ENQUIRY_FROM || '';
   const to = env.ENQUIRY_TO || '';
-  const configured = env.ENQUIRY_ENABLED === '1' && EMAIL.test(from) && EMAIL.test(to)
+  const configured = env.VERCEL_ENV !== 'preview' && env.ENQUIRY_ENABLED === '1' && EMAIL.test(from) && EMAIL.test(to)
     && Boolean(env.RESEND_API_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY);
   const allowed = new Set(['https://bunmanage.com','https://www.bunmanage.com']);
   // Only deployment-specific preview URLs, never client-supplied hosts.
@@ -31,9 +31,9 @@ function normalize(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
   const { email, product, products, stack, volume, requestId, token, website } = body;
   if (typeof email !== 'string' || email.length > 254 || !EMAIL.test(email)
-    || !Object.hasOwn(PRODUCTS,product) || !Array.isArray(products)
+    || typeof product !== 'string' || !Object.hasOwn(PRODUCTS,product) || !Array.isArray(products)
     || products.length < 1 || products.length > 3 || new Set(products).size !== products.length
-    || !products.includes(product) || products.some(name => !Object.hasOwn(PRODUCTS,name))
+    || !products.includes(product) || products.some(name => typeof name !== 'string' || !Object.hasOwn(PRODUCTS,name))
     || !STACKS.includes(stack) || !Number.isInteger(volume) || volume < 0 || volume > 100
     || typeof requestId !== 'string' || !UUID.test(requestId)
     || typeof token !== 'string' || !token.length || token.length > 2048

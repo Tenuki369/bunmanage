@@ -15,11 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bunmanage.com/logistics-fleet">
 <link rel="icon" href="/assets/bun-ligature.png">
-<link rel="stylesheet" href="/styles.css?v=network-2026-12-evidence">
+<link rel="stylesheet" href="/styles.css?v=network-2026-12-combined">
+<link rel="stylesheet" href="/assets/proof/sample-proof.css?v=1">
+<script defer src="/assets/proof/sample-proof.js?v=1"></script>
 </head>
 <body class="brand-home brand-page product-page" data-product="logistics">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="bm-header public-header" data-site-shell="network-2026-12-evidence">
+<header class="bm-header public-header" data-site-shell="network-2026-12-combined">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
     <details class="product-menu">
@@ -38,17 +40,17 @@
 <main id="main" tabindex="-1">
   <section class="section product-hero">
     <div class="container hero-grid">
-      <div>
+      <section id="cost-of-missing-proof" aria-label="Cost of missing proof">
         <p class="bm-kicker">02 / Logistics &amp; Fleet</p>
         <h1>Know which loads are ready to bill.</h1>
-        <p class="lede">Start where billing waits for dispatch. Model how delivery evidence and disputed charges get handed to the person who can resolve them.</p>
+        <p class="lede">A missing signed proof of delivery can send billing back to dispatch, even when the load already arrived.</p>
         <div class="product-kicker"><span>Delivered load</span><span>Proof of delivery</span><span>Billing handoff</span></div>
         <div class="hero-actions"><a class="bm-button" href="/intake?product=logistics">Build a pilot brief</a><a class="bm-text-link" href="/logistics-fleet#sample">Try the sample</a></div>
-      </div>
-      <article id="sample" class="workspace-shell evidence-workspace" aria-label="Logistics workspace preview">
+      </section>
+      <section id="sample" data-bm-sample-room="logistics" class="workspace-shell evidence-workspace" aria-label="Logistics workspace preview">
 
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="demo-tag">Interactive sample · Fictional records</span></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="demo-tag">Move Room / Exception Desk · Fictional sample</span></div>
           <p class="sample-guide">Choose a scenario to see its evidence, owner and next step.</p>
           <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
@@ -58,32 +60,36 @@
           <p id="drawerBody">Signed POD is missing.</p>
           <dl><div><dt>Owner</dt><dd id="drawerOwner">Dispatch Lead</dd></div><div><dt>Evidence</dt><dd id="drawerReceipt">Delivery note; signed POD missing</dd></div><div><dt>Next step</dt><dd id="drawerNext">Ask carrier for signed POD</dd></div></dl>
         </aside>
-      </article>
+      </section>
     </div>
   </section>
-  <section class="section deep-band">
+  <section id="sample-review-checks" class="section deep-band">
     <div class="container">
-      <div class="section-head"><div><div class="eyebrow">Proposed pilot scope</div><h2>What a pilot would test.</h2></div><p>Start with one recurring handoff, not a systems migration. Agree on scope and success criteria before sharing records or connecting anything.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Illustrative checks</div><h2>What would the reviewer look for?</h2></div><p>These are questions for a human reviewer, not automated policy enforcement.</p></div>
       <div class="flow-grid">
-        <article class="flow-card"><small>01</small><h3>Pick one handoff</h3><p>Use an anonymized delivered load example. Identify what starts it and which team needs it next.</p></article>
-        <article class="flow-card"><small>02</small><h3>Define “ready”</h3><p>List the required evidence, who decides and what would block the handoff.</p></article>
-        <article class="flow-card"><small>03</small><h3>Walk both paths</h3><p>Compare one blocked case against one ready case. Each should tell the next owner what to do without a follow-up email.</p></article>
-        <article class="flow-card"><small>04</small><h3>Agree how to measure it</h3><p>Track missing-evidence cases, follow-up messages, and time from handoff to decision. No improvement is assumed.</p></article>
+        <article class="flow-card"><small>01</small><p>Load reference: can billing match the documents to the load?</p></article>
+        <article class="flow-card"><small>02</small><p>Delivery evidence: is signed proof of delivery attached in the source system?</p></article>
+        <article class="flow-card"><small>03</small><p>Charges: have disputed charges been resolved by the assigned owner?</p></article>
       </div>
     </div>
   </section>
-  <section class="section">
+  <section id="system-boundary" class="section">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">System boundary</div><h2>Keep your existing systems of record.</h2></div><p>Dispatch, carrier documents and invoicing stay in your existing tools. In a pilot, map what dispatch gives billing and who resolves a missing document.</p></div>
+    </div>
+  </section>
+  <section id="sample-packet" class="section">
     <div class="container">
       <div class="section-head"><div><div class="eyebrow">Before you commit</div><h2>Take the sample with you.</h2></div><p>These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.</p></div>
       <div class="action-row"><a class="bm-button" href="/examples/logistics-handoff.txt" download>Download sample handoff</a><a class="bm-text-link" href="/pricing?product=logistics">See an indicative estimate</a></div>
     </div>
   </section>
 </main>
-<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-evidence">
+<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-combined">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Build a pilot brief</a></nav>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Build a pilot brief</a><a href="/integrations">Systems</a><a href="/trust">Trust</a><a href="/packet-demo/">Packet walkthrough</a></nav>
   <span>Bains Fund Management LLC · Early access</span>
 </footer>
-<script src="/app.js?v=network-2026-12-evidence"></script>
+<script src="/app.js?v=network-2026-12-combined"></script>
 </body>
 </html>

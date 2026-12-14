@@ -82,3 +82,19 @@ test('upstream rejection or bad acceptance response cannot produce a success rec
     assert.equal((await run(fn)).status,503);
   }
 });
+
+test('accepts the exact under-$1M band and rejects non-string product fields before contacting providers',async()=>{
+  const {fn,calls}=make();
+  for(const body of [{...data,product:['logistics'],products:[['logistics']]},{...data,products:['logistics',['specialist']]},{...data,volume:'0'}]){
+    assert.equal((await run(fn,'POST',body)).status,400);
+  }
+  assert.equal(calls.length,0);
+  assert.equal((await run(fn,'POST',{...data,volume:0})).status,202);
+  assert.match(JSON.parse(calls[1].options.body).text,/Under \$1M/);
+});
+
+test('preview cannot expose sending even if provider settings are configured', async () => {
+  const handler = createHandler({env:{...env,VERCEL_ENV:'preview'},request:async()=>{throw Error('Unexpected provider call')}});
+  const result = await run(handler,'GET');
+  assert.deepEqual(result.json,{available:false});
+});

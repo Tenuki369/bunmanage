@@ -15,11 +15,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bunmanage.com/intake">
 <link rel="icon" href="/assets/bun-ligature.png">
-<link rel="stylesheet" href="/styles.css?v=network-2026-12-evidence">
+<link rel="stylesheet" href="/styles.css?v=network-2026-12-combined">
+<link rel="stylesheet" href="/assets/pilot-blueprint.css">
+<script>
+if (location.search) document.documentElement.classList.add('intake-pricing-pending');
+</script>
+<style>.intake-pricing-pending [data-intake-pricing]{visibility:hidden}</style>
 </head>
 <body class="brand-home brand-page access-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="bm-header public-header" data-site-shell="network-2026-12-evidence">
+<header class="bm-header public-header" data-site-shell="network-2026-12-combined">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
     <details class="product-menu">
@@ -92,6 +97,16 @@
           <ul class="brief-list" id="briefList"></ul>
           <button class="bm-button full" type="submit" id="prepareBrief" disabled form="intakeForm">Preview my brief</button>
           <p class="note" id="briefStatus" tabindex="-1" role="status">Build and copy your brief without entering an email. Nothing is sent automatically.</p>
+          <section class="pilot-blueprint" id="pilot-blueprint" aria-labelledby="blueprintTitle" hidden>
+            <p class="eyebrow">Shareable planning draft · <span id="blueprintEstimate">Starter estimate</span></p>
+            <h4 id="blueprintTitle">Suggested pilot review checks</h4>
+            <p class="note">Review these suggestions with your team. BunManage does not enforce them. The shared link shows your workflow, value band, and system choice, not your email.</p>
+            <ol id="blueprintChecks"></ol>
+            <label for="blueprintLink">Shareable blueprint link</label>
+            <input id="blueprintLink" readonly>
+            <button class="btn dark" id="copyBlueprintLink" type="button">Copy shareable brief link</button>
+            <p class="note" id="blueprintStatus" role="status"></p>
+          </section>
           <div id="briefDraft" class="brief-draft" hidden>
           <p id="draftInstructions">Nothing has been sent. Open a draft in your email app, or copy it into webmail for <strong>hello@bunmanage.com</strong>.</p>
           <p class="note">If you send this, we use the details to respond. Do not include account numbers, credentials, or customer records.</p>
@@ -106,11 +121,13 @@
     </div>
   </section>
 </main>
-<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-evidence">
+<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-combined">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing" data-intake-pricing>Pricing</a><a href="/intake" aria-current="page">Build a pilot brief</a></nav>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing" data-intake-pricing>Pricing</a><a href="/intake" aria-current="page">Build a pilot brief</a><a href="/integrations">Systems</a><a href="/trust">Trust</a><a href="/packet-demo/">Packet walkthrough</a></nav>
   <span>Bains Fund Management LLC · Early access</span>
 </footer>
-<script src="/app.js?v=network-2026-12-evidence"></script>
+<script src="/app.js?v=network-2026-12-combined"></script>
+<script src="/assets/pilot-analytics.js"></script>
+<script src="/assets/pilot-blueprint.js"></script>
 </body>
 </html>

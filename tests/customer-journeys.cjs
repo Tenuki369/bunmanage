@@ -45,12 +45,12 @@ const server = http.createServer(async (req,res)=>{
     const go = async route=>{const response=await p.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,route);await p.locator('h1').waitFor()};
     const click = async loc=>{await loc.click();await p.waitForLoadState('domcontentloaded');};
     const assertShell=async route=>{
-      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12-evidence',route);
-      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12-evidence',route);
+      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12-combined',route);
+      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12-combined',route);
       assert.equal(await p.locator('.site-nav,.nav-links,.brand-line').count(),0,route+' legacy chrome');
       assert.equal(await p.locator('body.brand-home').count(),1,route+' missing brand');
-      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12-evidence');
-      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12-evidence');
+      assert.equal(await p.locator('link[href^="/styles.css"]').getAttribute('href'),'/styles.css?v=network-2026-12-combined');
+      assert.equal(await p.locator('script[src^="/app.js"]').getAttribute('src'),'/app.js?v=network-2026-12-combined');
       assert.equal(await p.locator('.customer-menu nav [aria-current=page]').count(),1,route);
       const nav=await p.locator('.customer-menu nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname));
       assert.deepEqual(nav,pages);
@@ -79,22 +79,24 @@ const server = http.createServer(async (req,res)=>{
         await scan(route);
         const targets=await p.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>new URL(a.href)).filter(u=>u.origin===location.origin).map(u=>[u.pathname,u.hash]));
         for(const [pathname,hash] of targets){
-          assert.ok(pages.includes(pathname)||/^\/examples\/(capital|logistics|specialist)-handoff\.txt$/.test(pathname),route+' has unexpected target '+pathname);
+          assert.ok([...pages,"/integrations","/trust","/packet-demo/"].includes(pathname)||/^\/examples\/(capital|logistics|specialist)-handoff\.txt$/.test(pathname),route+' has unexpected target '+pathname);
           if(hash && pathname===route)assert.ok(await p.locator(hash).count(),route+' missing '+hash);
         }
         if(i>0 && i<4){
-          assert.ok(await p.locator('.record-drawer').isVisible());
-          assert.equal(await p.locator('.workspace-rail button').count(),0);
-          const rows=p.locator('button.record');
-          assert.equal(await rows.count(),2);
+          const room=p.locator('[data-bm-sample-room]');
+          assert.match(await room.locator('.bp-state').textContent(),/Blocked/);
+          const next=room.locator('[data-bp-next]');
+          await next.press('Enter');
+          assert.match(await room.locator('.bp-state').textContent(),/Ready for review/);
+          await next.press('Enter');
+          assert.ok(await room.locator('dialog').isVisible());
+          await room.getByRole('button',{name:'Sample JSON',exact:true}).click();
+          assert.equal(JSON.parse(await room.locator('pre').textContent()).fictional,true);
+          await p.keyboard.press('Escape');
+          assert.equal(await next.evaluate(e=>e===document.activeElement),true);
           const sample=await p.request.get(base+await p.locator("a[download]").getAttribute("href"));
           assert.equal(sample.status(),200);
           assert.match(await sample.text(),/BLOCKED:[\s\S]*READY FOR HANDOFF:/);
-          for(const row of await rows.all()){
-            await row.press('Enter');
-            assert.equal(await row.getAttribute('aria-pressed'),'true');
-            assert.equal(await p.locator('#drawerTitle').textContent(),await row.locator('strong').textContent());
-          }
         }
       }
       await go('/');

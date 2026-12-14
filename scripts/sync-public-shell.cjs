@@ -3,13 +3,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const release = 'network-2026-12-evidence';
+const release = 'network-2026-12-combined';
 const products = [
   ['/capital-operations','Capital Operations','capital'],
   ['/logistics-fleet','Logistics &amp; Fleet','logistics'],
   ['/specialist-work','Specialist Work','specialist'],
 ];
 const routes = [['/','Home'],...products,['/pricing','Pricing'],['/intake','Build a pilot brief']];
+const extraRoutes=[['/integrations','Systems'],['/trust','Trust'],['/packet-demo/','Packet walkthrough']];
+const files={'/packet-demo/':'packet-demo/index.html'};
 const active = (url,current)=>url===current?' aria-current="page"':'';
 const anchor = (url,label,current,attrs='')=>'<a href="'+url+'"'+active(url,current)+attrs+'>'+label+'</a>';
 const access = current=>{
@@ -42,12 +44,12 @@ function header(current){
 function footer(current){
   return `<footer class="bm-footer public-footer" id="company" data-site-shell="${release}">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer">${makeLinks(current)}</nav>
+  <nav aria-label="Footer">${makeLinks(current)}${extraRoutes.map(([url,label])=>anchor(url,label,current)).join('')}</nav>
   <span>Bains Fund Management LLC · Early access</span>
 </footer>`;
 }
-for(const [url] of routes){
-  const file=path.join(root,url==='/'?'index.html':url.slice(1)+'.html');
+for(const [url] of [...routes,...extraRoutes]){
+  const file=path.join(root,files[url] ?? (url==='/'?'index.html':url.slice(1)+'.html'));
   const original=fs.readFileSync(file,'utf8');
   if(!/<header\b[\s\S]*?<\/header>/.test(original)||!/<footer\b[\s\S]*?<\/footer>/.test(original))throw Error('Missing public shell on '+url);
   const updated=original.replace(/<header\b[\s\S]*?<\/header>/,header(url))
