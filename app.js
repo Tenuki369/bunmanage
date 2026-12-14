@@ -65,6 +65,14 @@ const productData={
   }
 };
 
+const intakeProducts=['capital','logistics','specialist'];
+let pendingFamilyCount=0;
+function intakeProduct(value){return intakeProducts.includes(value) ? value : null}
+function queryInteger(params,key,max){
+  const value=params.get(key);
+  return /^[1-9][0-9]*$/.test(value ?? '') && Number(value)<=max ? Number(value) : null;
+}
+
 function dollars(value){return value>=100?'$100M+':'$'+value+'M'}
 function tierFor(verticals,volume){
   if(verticals>=3 || volume>50)return {name:'Network',price:'$1,999',standard:'$2,499',note:'Network fits all three product families or routed volume above $50M, with rollout planning and dedicated implementation support.'};
@@ -139,6 +147,14 @@ function syncPricing(verticals,volume){
   setText('tierPrice',tier.price);
   setText('tierStandard',tier.standard);
   setText('tierNote',tier.note);
+  const handoff=document.getElementById('pricingIntakeLink');
+  if(handoff){
+    const origin=new URLSearchParams(window.location.search);
+    const params=new URLSearchParams({families:String(verticals),volume:String(volume)});
+    const product=intakeProduct(origin.get('product'));
+    if(product)params.set('product',product);
+    handoff.href='/intake?'+params.toString();
+  }
   const one=document.getElementById('unlockOne');
   const two=document.getElementById('unlockTwo');
   const three=document.getElementById('unlockThree');
@@ -159,7 +175,12 @@ function updateIntake(){
   if(!intakePersona || !volumeRange || !currentStack)return;
   const persona=intakePersona.value;
   const subs=selectedSubsystems();
-  const verticalCount=Math.max(1,subs.length);
+  const needsAnotherFamily=pendingFamilyCount>subs.length;
+  const verticalCount=Math.max(1,pendingFamilyCount,subs.length);
+  const hint=document.getElementById('intakeFamilyHint');
+  const prepare=document.getElementById('prepareBrief');
+  if(hint)hint.hidden=!needsAnotherFamily;
+  if(prepare)prepare.disabled=needsAnotherFamily;
   const volume=Number(volumeRange.value);
   const tier=tierFor(verticalCount,volume);
   setText('volumeValue',dollars(volume));
@@ -169,7 +190,7 @@ function updateIntake(){
   if(briefList){
     briefList.innerHTML=[
       'Starting product: '+(productData[persona] || productData.capital).label,
-      'Products sharing context: '+subs.map(s=>(productData[s] || productData.capital).label).join(', '),
+      'Products sharing context: '+subs.map(s=>(productData[s] || productData.capital).label).join(', ')+(needsAnotherFamily ? ' (choose one more)' : ''),
       'Monthly routed volume: '+dollars(volume),
       'Current system: '+currentStack.value,
       'Recommended tier: '+tier.name+' at '+tier.price+' / mo launch'
@@ -187,11 +208,18 @@ function initIntakeFromQuery(){
   const intakePersona=document.getElementById('intakePersona');
   if(!intakePersona)return;
   const params=new URLSearchParams(window.location.search);
-  const product=params.get('product');
-  if(productData[product]){
-    intakePersona.value=product;
-    document.querySelectorAll('input[name="subsystem"]').forEach(input=>{input.checked=input.value===product});
+  const product=intakeProduct(params.get('product'));
+  const intakeInputs=[...document.querySelectorAll('input[name="subsystem"]')];
+  if(product)intakePersona.value=product;
+  const hint=document.getElementById('intakeFamilyHint');
+  const families=hint ? queryInteger(params,'families',3) : null;
+  const volume=hint ? queryInteger(params,'volume',100) : null;
+  const range=document.getElementById('volumeRange');
+  if(volume!==null && range)range.value=String(volume);
+  if(product || families!==null){
+    intakeInputs.forEach(input=>{input.checked=families===3 || input.value===intakePersona.value});
   }
+  pendingFamilyCount=families===2 ? 2 : 0;
 }
 function prepareBrief(){
   const intakePersona=document.getElementById('intakePersona');
@@ -201,6 +229,7 @@ function prepareBrief(){
   if(!intakePersona || !volumeRange || !currentStack)return;
   const subs=selectedSubsystems();
   const volume=Number(volumeRange.value);
+  if(pendingFamilyCount>subs.length)return;
   const tier=tierFor(Math.max(1,subs.length),volume);
   const body=[
     'Hi BunManage team,',
@@ -231,7 +260,9 @@ function init(){
   });
   document.querySelectorAll('input[name="subsystem"]').forEach(input=>{
     input.addEventListener('change',()=>{
-      if(selectedSubsystems().length===0)input.checked=true;
+      const count=selectedSubsystems().length;
+      if(count===0)input.checked=true;
+      if(pendingFamilyCount && count>=pendingFamilyCount)pendingFamilyCount=0;
       updateIntake();
     });
   });
