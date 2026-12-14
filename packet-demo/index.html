@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample Packet Walkthrough | BunManage</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#f6ede0;background:#181615;margin:0;padding:1rem}main{max-width:48rem;margin:auto}button{font:inherit;padding:.6rem;background:#f6ede0;color:#181615;border:2px solid transparent;border-radius:.35rem;margin:.2rem;cursor:pointer}button[aria-pressed=true]{background:#ffbe91;border-color:#ac603f}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ffbe91;outline-offset:3px}section{padding:1rem;margin:1rem 0;border:1px solid #ae9384;border-radius:.5rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.35rem 0}
+</style>
+</head>
+<body>
+<main>
+<p>BunManage · Fictional examples only</p>
+<h1>Inspect a sample handoff packet</h1>
+<p>Choose one bundled example. This demo does not accept uploads, verify evidence, provision a workspace, or send data.</p>
+<div aria-label="Choose a sample" role="group">
+<button type="button" data-sample="freight" aria-pressed="false">Rate confirmation + delivery proof</button>
+<button type="button" data-sample="invoice" aria-pressed="false">Vendor invoice</button>
+<button type="button" data-sample="milestone" aria-pressed="false">Change order</button>
+</div>
+<p role="status" id="packet-status"></p>
+<section aria-labelledby="packet-title" id="packet-result" hidden>
+<h2 id="packet-title"></h2>
+<p id="packet-owner"></p>
+<ul id="packet-lines"></ul>
+<p id="packet-total"></p>
+<p id="packet-evidence"></p>
+<ul id="packet-checks"></ul>
+<details><summary>See the fictional source</summary><pre id="packet-source"></pre></details>
+</section>
+<section aria-labelledby="checklist-title">
+<h2 id="checklist-title">Practice checklist</h2>
+<p>These choices stay in this page only. No account is created.</p>
+<ul>
+<li><label><input type="checkbox"> Pick a workflow</label></li>
+<li><label><input type="checkbox"> Review the missing evidence</label></li>
+<li><label><input type="checkbox"> Name the decision owner</label></li>
+<li><label><input type="checkbox"> Agree the next review step</label></li>
+</ul>
+</section>
+</main>
+<script src="./samples.js" defer></script>
+<script src="./demo.js" defer></script>
+</body>
+</html>

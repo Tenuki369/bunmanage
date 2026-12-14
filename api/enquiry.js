@@ -31,9 +31,9 @@ function normalize(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
   const { email, product, products, stack, volume, requestId, token, website } = body;
   if (typeof email !== 'string' || email.length > 254 || !EMAIL.test(email)
-    || !Object.hasOwn(PRODUCTS,product) || !Array.isArray(products)
+    || typeof product !== 'string' || !Object.hasOwn(PRODUCTS,product) || !Array.isArray(products)
     || products.length < 1 || products.length > 3 || new Set(products).size !== products.length
-    || !products.includes(product) || products.some(name => !Object.hasOwn(PRODUCTS,name))
+    || !products.includes(product) || products.some(name => typeof name !== 'string' || !Object.hasOwn(PRODUCTS,name))
     || !STACKS.includes(stack) || !Number.isInteger(volume) || volume < 0 || volume > 100
     || typeof requestId !== 'string' || !UUID.test(requestId)
     || typeof token !== 'string' || !token.length || token.length > 2048
