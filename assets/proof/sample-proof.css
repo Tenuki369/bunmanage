@@ -1,0 +1,11 @@
+.bp{border:1px solid #706359;border-radius:1rem;padding:clamp(1rem,3vw,2rem);max-width:55rem;background:#1d1917;color:#fff9ef}
+.bp .bp-note{color:#e3d0bf}
+.bp .bp-state{font-weight:bold;color:#ffc8a0}
+.bp .bp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1rem}
+.bp button{font:inherit;background:#3d302a;color:#fff9ef;border:1px solid #d6a78c;border-radius:.4rem;padding:.55rem .9rem;min-height:44px;cursor:pointer}
+.bp button:focus-visible,.bp pre:focus-visible{outline:3px solid #ffeab0;outline-offset:3px}
+.bp button[aria-pressed=true]{background:#ffceb2;color:#21170f}
+.bp .bp-dialog{box-sizing:border-box;position:fixed;width:min(94vw,38rem);max-height:90dvh;overflow:auto;background:#211c19;color:#fff9ef;border:1px solid #d6a78c;border-radius:1rem;padding:1rem}
+.bp .bp-dialog::backdrop{background:#000b}
+.bp .bp-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:767px){.bp .bp-dialog{margin:auto auto 0;border-radius:1rem 1rem 0 0;width:100%;max-width:none}}
