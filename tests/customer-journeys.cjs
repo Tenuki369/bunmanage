@@ -20,6 +20,7 @@ const cssChecks = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 const contentTypes = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain','.xml':'application/xml'};
 const server = http.createServer(async (req,res)=>{
   const pathname = new URL(req.url,'http://localhost').pathname;
+  if(pathname==='/api/enquiry'){res.writeHead(200,{'Content-Type':'application/json'}).end('{"available":false}');return}
   const match = routes.find(r=>new RegExp('^'+r.src+'$').test(pathname));
   const file = match && pathname.replace(new RegExp('^'+match.src+'$'),match.dest);
   if (file && !file.includes('..')){
@@ -44,12 +45,12 @@ const server = http.createServer(async (req,res)=>{
     const go = async route=>{const response=await p.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,route);await p.locator('h1').waitFor()};
     const click = async loc=>{await loc.click();await p.waitForLoadState('domcontentloaded');};
     const assertShell=async route=>{
-      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12',route);
-      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12',route);
+      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12-enquiry',route);
+      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12-enquiry',route);
       assert.equal(await p.locator('.site-nav,.nav-links,.brand-line').count(),0,route+' legacy chrome');
       assert.equal(await p.locator('body.brand-home').count(),1,route+' missing brand');
-      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12');
-      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12');
+      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12-enquiry');
+      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12-enquiry');
       assert.equal(await p.locator('.customer-menu nav [aria-current=page]').count(),1,route);
       const nav=await p.locator('.customer-menu nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname));
       assert.deepEqual(nav,pages);
@@ -109,7 +110,7 @@ const server = http.createServer(async (req,res)=>{
           await go('/');
           await summary.click();
           if(screenshot && width===390 && target==='/capital-operations')await p.screenshot({path:path.join(screenshot,'390-menu.png')});
-          await click(p.locator('.customer-menu nav a[href="'+target+'"]'));
+          await click(target==='/intake'?p.locator('.customer-menu nav a[data-home-access-link]'):p.locator('.customer-menu nav a[href="'+target+'"]'));
           assert.equal(new URL(p.url()).pathname,target);
           await assertShell(target);
         }
@@ -145,6 +146,18 @@ const server = http.createServer(async (req,res)=>{
         await click(p.locator('#pricingIntakeLink'));
         assert.equal(await select('intakePersona'),product);
       }
+      await go('/');
+      await p.locator('[data-domain-switch="logistics"]').click();
+      await p.locator('input[name=subsystem][value=specialist]').check();
+      await slider('volumeRange',42);
+      await p.locator('#currentStack').selectOption({label:'Custom internal system'});
+      // At the narrowest size use the exact same Request access link from the mobile menu.
+      if(width<=360)await p.locator('.customer-menu summary').click();
+      await click(width<=360?p.locator('.customer-menu nav a[data-home-access-link]'):p.locator('.header-primary'));
+      assert.equal(await select('intakePersona'),'logistics');
+      assert.deepEqual(await products(),['logistics','specialist']);
+      assert.equal(await select('volumeRange'),'42');
+      assert.equal(await select('currentStack'),'Custom internal system');
       await go('/');
       const currentEstimate=p.locator('#fullPricingLink');
       await p.locator('#intakePersona').selectOption('specialist');

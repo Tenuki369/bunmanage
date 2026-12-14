@@ -2,6 +2,7 @@
   "version": 2,
   "name": "bunmanage",
   "builds": [
+    { "src": "api/enquiry.js", "use": "@vercel/node" },
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "capital-operations.html", "use": "@vercel/static" },
     { "src": "logistics-fleet.html", "use": "@vercel/static" },
@@ -16,6 +17,7 @@
     { "src": "og.svg", "use": "@vercel/static" }
   ],
   "routes": [
+    { "src": "/api/enquiry", "dest": "/api/enquiry.js" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
     { "src": "/sitemap.xml", "dest": "/sitemap.xml" },
     { "src": "/og.svg", "dest": "/og.svg" },

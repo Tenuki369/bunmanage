@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://www.bunmanage.com/">
   <meta property="og:image" content="https://www.bunmanage.com/assets/business-utility-network.png">
   <link rel="icon" href="/assets/bun-ligature.png">
-  <link rel="stylesheet" href="/styles.css?v=network-2026-12">
+  <link rel="stylesheet" href="/styles.css?v=network-2026-12-enquiry">
 </head>
 <body class="brand-home" data-product="capital">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="bm-header public-header" data-site-shell="network-2026-12">
+<header class="bm-header public-header" data-site-shell="network-2026-12-enquiry">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
     <details class="product-menu">
@@ -26,11 +26,11 @@
     </details>
     <a href="/#platform">Platform</a>
     <a href="/pricing">Pricing</a>
-    <a href="/#company">Company</a>
+    <a href="/#about">Company</a>
   </nav>
   <div class="bm-header-actions">
-    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/" aria-current="page">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav></details>
-    <a href="/intake" class="bm-button bm-button-small header-primary">Request access</a>
+    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/" aria-current="page">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake" data-home-access-link>Request access</a></nav></details>
+    <a href="/intake" class="bm-button bm-button-small header-primary" data-home-access-link>Request access</a>
   </div>
 </header>
 
@@ -166,9 +166,13 @@
         <div class="result-title-row"><h3 id="briefTitle">Capital Operations Pilot</h3><span id="briefTier">Growth fit</span></div>
         <ul id="briefList" class="configuration-list"></ul>
         <button class="bm-button result-button" type="submit" id="prepareBrief" disabled form="intakeForm">Prepare my brief <span aria-hidden="true">→</span></button>
-        <p id="briefStatus" class="result-note" role="status">Prepares an email for you to send. Nothing is submitted here.</p>
+        <p id="briefStatus" tabindex="-1" class="result-note" role="status">Review your request before sending it.</p>
         <div id="briefDraft" class="brief-draft" hidden>
-          <p>Nothing has been sent. Open a draft in your email app, or copy the brief into webmail and send it to <strong>hello@bunmanage.com</strong>.</p>
+          <p id="draftInstructions">Nothing has been sent. Open a draft in your email app, or copy it into webmail for <strong>hello@bunmanage.com</strong>.</p>
+          <p class="note">We use your work email and selections to respond to this request. Don’t include account numbers or customer records.</p>
+          <button class="bm-button" type="button" id="sendEnquiry" hidden>Send enquiry</button>
+          <div id="enquiryChallenge" aria-label="Spam protection"></div>
+          <div hidden aria-hidden="true"><label for="enquiryWebsite">Leave blank</label><input id="enquiryWebsite" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="brief-actions"><a class="btn primary" id="openBriefEmail">Open email draft</a><button class="btn dark" type="button" id="copyBrief">Copy brief</button></div>
           <label for="briefText">Email body</label><textarea id="briefText" rows="8" readonly></textarea>
         </div>
@@ -207,14 +211,19 @@
       <a class="bm-button calculator-cta" id="pricingIntakeLink" aria-disabled="true">Use this estimate <span aria-hidden="true">→</span></a><noscript><p><a href="/intake">Open intake without an estimate</a>.</p></noscript>
     </div>
   </section>
+<section class="bm-section company-section" id="about" aria-labelledby="aboutTitle">
+  <div><p class="bm-kicker">Company</p><h2 id="aboutTitle">About BunManage</h2></div>
+  <div><p>BunManage is a private-beta product from Bains Fund Management LLC. It is designed to keep approvals, delivery evidence, and payout decisions connected as work moves across teams.</p>
+  <p>The public demos use sample data. You don’t need to upload financial records or invite teammates to explore a workflow.</p>
+  <a class="bm-text-link" href="/intake" data-home-access-link>Ask about early access</a></div>
+</section>
 </main>
-
-<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12">
+<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-enquiry">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer"><a href="/" aria-current="page">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav>
+  <nav aria-label="Footer"><a href="/" aria-current="page">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake" data-home-access-link>Request access</a></nav>
   <span>Bains Fund Management LLC · Private beta 2026</span>
 </footer>
 
-<script src="/app.js?v=network-2026-12"></script>
+<script src="/app.js?v=network-2026-12-enquiry"></script>
 </body>
 </html>

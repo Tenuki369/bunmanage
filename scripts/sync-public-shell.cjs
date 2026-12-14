@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const release = 'network-2026-12';
+const release = 'network-2026-12-enquiry';
 const products = [
   ['/capital-operations','Capital Operations','capital'],
   ['/logistics-fleet','Logistics &amp; Fleet','logistics'],
@@ -17,7 +17,7 @@ const access = current=>{
   return product?'/intake?product='+product:'/intake';
 };
 const accessLink = (current,label,attrs='')=>anchor(access(current),label,current,
-   attrs+(current==='/pricing'?' data-estimate-link':''));
+   attrs+(current==='/pricing'?' data-estimate-link':current==='/'?' data-home-access-link':''));
 const makeLinks = (current)=>routes.map(([url,label])=>url==='/intake'?accessLink(current,label):anchor(url,label,current)).join('');
 function header(current){
   const cta=current==='/intake'?anchor('/pricing','See pricing',current,' class="bm-button bm-button-small header-primary"'):
@@ -31,7 +31,7 @@ function header(current){
     </details>
     ${anchor('/#platform','Platform',current)}
     ${anchor('/pricing','Pricing',current)}
-    ${anchor('/#company','Company',current)}
+    ${anchor('/#about','Company',current)}
   </nav>
   <div class="bm-header-actions">
     <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary">${makeLinks(current)}</nav></details>
