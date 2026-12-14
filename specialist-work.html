@@ -19,28 +19,28 @@
 <body data-product="specialist">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-nav">
-  <a class="brand" href="/" aria-label="BunManage home"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Audit-grade ledger</span></span></a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Business Utility Network</span></span></a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="/">Proof Layer</a><a href="/capital-operations">Capital</a><a href="/logistics-fleet">Logistics</a><a class="active" href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
+    <a href="/">Proof Layer</a><a href="/capital-operations">Capital</a><a href="/logistics-fleet">Logistics</a><a class="active" href="/specialist-work" aria-current="page">Specialist Work</a><a href="/pricing">Pricing</a>
   </nav>
-  <div class="nav-cta"><span class="status">Make Room</span><a class="btn primary" href="/intake?product=specialist">Build brief</a></div>
+  <div class="nav-cta"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work" aria-current="page">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav></details><span class="status">Make Room</span><a class="btn primary" href="/intake?product=specialist">Build brief</a></div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="section hero product-hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Make Room</div>
-        <h1>The room where “done” has to prove itself.</h1>
+        <div class="eyebrow">Specialist Work</div>
+        <h1>From agreed scope to client acceptance and payout.</h1>
         <p class="lede">Specialist work breaks when delivery, acceptance, and payout live in different stories. BunManage turns scope, evidence, revision, approval, escrow condition, and release into one receipt chain.</p>
         <div class="product-kicker"><span>Milestones</span><span>Evidence packets</span><span>Client approvals</span><span>Payout gates</span></div>
         <div class="hero-actions"><a class="btn primary" href="/intake?product=specialist">Build specialist brief</a><a class="btn dark" href="/pricing?product=specialist">Model pricing</a></div>
       </div>
       <article class="workspace-shell" aria-label="Specialist work workspace preview">
-        <div class="workspace-rail"><button class="rail-btn active" type="button" aria-label="Scope rail"><span class="rail-icon">*</span><span>Scope</span></button><button class="rail-btn" type="button" aria-label="Proof rail"><span class="rail-icon">#</span><span>Proof</span></button><button class="rail-btn" type="button" aria-label="Client rail"><span class="rail-icon">?</span><span>Client</span></button><button class="rail-btn" type="button" aria-label="Payment rail"><span class="rail-icon">$</span><span>Pay</span></button></div>
+        <div class="workspace-rail" aria-hidden="true"><span class="rail-btn active"><span class="rail-icon">*</span><span>Scope</span></span><span class="rail-btn"><span class="rail-icon">#</span><span>Proof</span></span><span class="rail-btn"><span class="rail-icon">?</span><span>Client</span></span><span class="rail-btn"><span class="rail-icon">$</span><span>Pay</span></span></div>
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Specialist mode</span><span class="cmd">Milestone rail + payout proof</span></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Specialist mode</span><span class="demo-tag">Interactive demo · Sample data</span></div>
           <div class="subheader"><div><b id="workspaceMetricOne">11</b><span id="workspaceMetricOneLabel">Milestones in review</span></div><div><b id="workspaceMetricTwo">$420K</b><span id="workspaceMetricTwoLabel">Payouts gated</span></div><div><b id="workspaceMetricThree">5</b><span id="workspaceMetricThreeLabel">Client approvals needed</span></div></div>
-          <div class="records" id="records"></div>
+          <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
         <aside class="record-drawer" id="recordDrawer" aria-live="polite">
           <small id="drawerLabel">Evidence Room</small>
@@ -70,7 +70,7 @@
         <article class="module-card"><small>Client Record</small><h3>Who accepted what?</h3><p>Approvals, disputes, revision requests, and final signoff become traceable events.</p></article>
         <article class="module-card"><small>Release Gate</small><h3>When can money move?</h3><p>Payout is tied to verified completion and acceptance, not a vague “done” status.</p></article>
       </div>
-      <div class="action-row"><a class="btn primary" href="/intake?product=specialist">Build specialist brief</a><a class="btn dark" href="/capital-operations">See Money Room</a></div>
+      <div class="action-row"><a class="btn primary" href="/intake?product=specialist">Build specialist brief</a><a class="btn dark" href="/capital-operations">Explore Capital Operations</a></div>
     </div>
   </section>
 </main>

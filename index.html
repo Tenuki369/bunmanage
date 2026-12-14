@@ -18,8 +18,8 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="bm-header">
-  <a class="bm-brand" href="/" aria-label="BUNManage home">
-    <img src="/assets/bun-ligature.png" alt="" width="104" height="42">
+  <a class="bm-brand" href="/">
+    <img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42">
     <span class="bm-brand-word">MANAGE</span>
   </a>
   <nav class="bm-nav" aria-label="Primary navigation">
@@ -28,18 +28,17 @@
     <a href="/pricing">Pricing</a>
     <a href="#company">Company</a>
   </nav>
-  <div class="bm-header-actions">
-    <a class="bm-sign-in" href="/intake">Sign in</a>
+  <div class="bm-header-actions"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/" aria-current="page">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav></details>
     <a class="bm-button bm-button-small" href="#intake">Build your network <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="network-hero" id="home">
     <div class="hero-copy-block">
       <p class="bm-kicker">Business Utility Network Management</p>
       <h1>Manage the network your business runs on<span aria-hidden="true">.</span></h1>
-      <p class="bm-lede">Capital, logistics, and specialist work already depend on one another. BUNManage connects them—so ownership, evidence, and settlement move together.</p>
+      <p class="bm-lede">Track who approved a payment, what proves a delivery, or why a milestone is ready to pay. BunManage keeps those decisions and their evidence on one record.</p>
       <div class="bm-actions">
         <a class="bm-button" href="#intake">Build your network <span aria-hidden="true">→</span></a>
         <a class="bm-text-link" href="#platform">Explore the platform</a>
@@ -47,7 +46,7 @@
     </div>
 
     <figure class="network-visual" aria-label="Capital approval, freight delivery, and specialist acceptance connected in one operational record">
-      <img src="/assets/business-utility-network.png" alt="Finance approval, freight delivery, and specialist field work" width="1536" height="1024">
+      <img src="/assets/business-utility-network.webp" fetchpriority="high" alt="Finance approval, freight delivery, and specialist field work" width="1536" height="1024">
       <div class="handoff-thread" aria-hidden="true"></div>
       <div class="event event-one"><span>Approved</span></div>
       <div class="event event-two"><span>Delivered</span></div>
@@ -123,7 +122,7 @@
       <p>Four answers produce a practical starting configuration and a transparent launch estimate. No discovery call required.</p>
     </div>
     <div class="configure-grid">
-      <form class="network-intake" onsubmit="return false">
+      <form class="network-intake" id="intakeForm">
         <div class="field-row">
           <label for="intakePersona"><span>01</span> First product family</label>
           <select id="intakePersona">
@@ -134,6 +133,7 @@
         </div>
         <fieldset class="field-row">
           <legend><span>02</span> Products that must share context</legend>
+          <p class="note">Your starting product is always included.</p>
           <div class="network-choices">
             <label><input type="checkbox" name="subsystem" value="capital" checked> Capital</label>
             <label><input type="checkbox" name="subsystem" value="logistics"> Logistics</label>
@@ -155,17 +155,22 @@
           </select>
         </div>
         <div class="field-row optional-email">
-          <label for="email">Work email <small>Only needed to prepare your brief</small></label>
-          <input id="email" type="email" placeholder="name@company.com" autocomplete="email">
+          <label for="email">Work email <small>Required to prepare your brief</small></label>
+          <input id="email" type="email" placeholder="name@company.com" autocomplete="email" required maxlength="254">
         </div>
-      </form>
+      <noscript><p>This form needs JavaScript. You can also email <a href="mailto:hello@bunmanage.com">hello@bunmanage.com</a>.</p></noscript></form>
 
-      <aside class="configuration-result" aria-live="polite">
+      <aside class="configuration-result">
         <p class="result-label">Recommended starting point</p>
         <div class="result-title-row"><h3 id="briefTitle">Capital Operations Pilot</h3><span id="briefTier">Growth fit</span></div>
         <ul id="briefList" class="configuration-list"></ul>
-        <button class="bm-button result-button" type="button" id="prepareBrief">Prepare my brief <span aria-hidden="true">→</span></button>
-        <p id="briefStatus" class="result-note">Your configuration updates as you answer.</p>
+        <button class="bm-button result-button" type="submit" id="prepareBrief" disabled form="intakeForm">Prepare my brief <span aria-hidden="true">→</span></button>
+        <p id="briefStatus" class="result-note" role="status">Prepares an email for you to send. Nothing is submitted here.</p>
+        <div id="briefDraft" class="brief-draft" hidden>
+          <p>Nothing has been sent. Open a draft in your email app, or copy the brief into webmail and send it to <strong>hello@bunmanage.com</strong>.</p>
+          <div class="brief-actions"><a class="btn primary" id="openBriefEmail">Open email draft</a><button class="btn dark" type="button" id="copyBrief">Copy brief</button></div>
+          <label for="briefText">Email body</label><textarea id="briefText" rows="8" readonly></textarea>
+        </div>
       </aside>
     </div>
   </section>
@@ -174,8 +179,8 @@
     <div class="pricing-copy">
       <p class="bm-kicker">Founding pricing</p>
       <h2>Price the network you need now.</h2>
-      <p>Launch pricing is 20% below standard pricing while we onboard founding customers. Add product families as the operating record expands.</p>
-      <a class="bm-text-link" href="/pricing">See full pricing and inclusions</a>
+      <p>Launch pricing is about 20% below standard pricing while we onboard founding customers. Add product families as the operating record expands.</p>
+      <a class="bm-text-link" id="fullPricingLink" href="/pricing">See full pricing and inclusions</a>
     </div>
     <div class="price-calculator">
       <div class="price-control">
@@ -198,6 +203,7 @@
         <span id="unlockTwo">Cross-product records</span>
         <span id="unlockThree">Network rollout support</span>
       </div>
+      <a class="bm-button calculator-cta" id="pricingIntakeLink" aria-disabled="true">Use this estimate <span aria-hidden="true">→</span></a><noscript><p><a href="/intake">Open intake without an estimate</a>.</p></noscript>
     </div>
   </section>
 </main>

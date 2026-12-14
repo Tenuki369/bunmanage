@@ -67,6 +67,31 @@ const productData={
 
 const intakeProducts=['capital','logistics','specialist'];
 let pendingFamilyCount=0;
+let previousPersona='capital';
+const get=id=>document.getElementById(id);
+const fields=()=>[...document.querySelectorAll('input[name="subsystem"]')];
+function syncPrimaryProduct(){
+  const persona=get('intakePersona')?.value;
+  if(!persona)return;
+  const inputs=fields();
+  const next=inputs.find(input=>input.value===persona);
+  if(!next)return;
+  if(!next.checked){
+    const previous=inputs.find(input=>input.value===previousPersona);
+    if(previous)previous.checked=false;
+    next.checked=true;
+  }
+  inputs.forEach(input=>{input.disabled=input===next});
+  previousPersona=persona;
+}
+function clearDraft(){
+  const draft=get('briefDraft');
+  if(!draft || draft.hidden)return;
+  draft.hidden=true;
+  get('briefText').value='';
+  get('openBriefEmail').removeAttribute('href');
+  setText('briefStatus','Your answers changed. Prepare the brief again for an updated draft.');
+}
 function intakeProduct(value){return intakeProducts.includes(value) ? value : null}
 function queryInteger(params,key,max){
   const value=params.get(key);
@@ -101,10 +126,10 @@ function renderWorkspace(product){
   setText('workspaceMetricThree',data.metrics[4]);setText('workspaceMetricThreeLabel',data.metrics[5]);
   const records=document.getElementById('records');
   if(records){
-    records.innerHTML=data.records.map((row,index)=>'<button class="record'+(index===0?' active':'')+'" type="button" data-record-index="'+index+'"><div><strong>'+row.title+'</strong><small>'+row.body+'</small></div><span class="status-badge '+statusClass(row.status)+'">'+row.status+'</span><span class="status-badge '+statusClass(row.risk)+'">'+row.risk+'</span></button>').join('');
+    records.innerHTML=data.records.map((row,index)=>'<button class="record'+(index===0?' active':'')+'" type="button" aria-controls="recordDrawer" aria-pressed="'+(index===0)+'" data-record-index="'+index+'"><div><strong>'+row.title+'</strong><small>'+row.body+'</small></div><span class="status-badge '+statusClass(row.status)+'">'+row.status+'</span><span class="status-badge '+statusClass(row.risk)+'">'+row.risk+'</span></button>').join('');
     records.querySelectorAll('.record').forEach(button=>{
       button.addEventListener('click',()=>{
-        records.querySelectorAll('.record').forEach(item=>item.classList.toggle('active',item===button));
+        records.querySelectorAll('.record').forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',String(item===button))});
         renderDrawer(data.records[Number(button.dataset.recordIndex)]);
       });
     });
@@ -127,11 +152,9 @@ function setDomain(product){
   document.querySelectorAll('[data-plane]').forEach(plane=>plane.classList.toggle('active',plane.dataset.plane===product));
   document.querySelectorAll('[data-workspace-product]').forEach(button=>button.classList.toggle('active',button.dataset.workspaceProduct===product));
   const intakePersona=document.getElementById('intakePersona');
-  if(intakePersona && product !== 'control'){
+  if(intakePersona && intakeProduct(product)){
     intakePersona.value=product;
-    const subsystemInputs=[...document.querySelectorAll('input[name="subsystem"]')];
-    const checked=subsystemInputs.filter(input=>input.checked);
-    subsystemInputs.forEach(input=>{input.checked=checked.length<=1 ? input.value===product : input.checked || input.value===product});
+    syncPrimaryProduct();
   }
   setText('domainSummary',data.summary || data.heroCopy);
   const domainLink=document.getElementById('domainLink');
@@ -143,6 +166,8 @@ function syncPricing(verticals,volume){
   const tier=tierFor(verticals,volume);
   setText('priceVerticalsValue',String(verticals));
   setText('priceVolumeValue',dollars(volume));
+  get('priceVolume')?.setAttribute('aria-valuetext',volume===100?'100 million dollars or more':volume+' million dollars');
+  get('priceVerticals')?.setAttribute('aria-valuetext',verticals+(verticals===1?' product family':' product families'));
   setText('tierName',tier.name);
   setText('tierPrice',tier.price);
   setText('tierStandard',tier.standard);
@@ -151,9 +176,12 @@ function syncPricing(verticals,volume){
   if(handoff){
     const origin=new URLSearchParams(window.location.search);
     const params=new URLSearchParams({families:String(verticals),volume:String(volume)});
-    const product=intakeProduct(origin.get('product'));
+    const product=intakeProduct(get('intakePersona')?.value || origin.get('product'));
     if(product)params.set('product',product);
     handoff.href='/intake?'+params.toString();
+    handoff.removeAttribute('aria-disabled');
+    const fullPricing=get('fullPricingLink');
+    if(fullPricing)fullPricing.href='/pricing?'+params.toString();
   }
   const one=document.getElementById('unlockOne');
   const two=document.getElementById('unlockTwo');
@@ -181,9 +209,11 @@ function updateIntake(){
   const prepare=document.getElementById('prepareBrief');
   if(hint)hint.hidden=!needsAnotherFamily;
   if(prepare)prepare.disabled=needsAnotherFamily;
+  clearDraft();
   const volume=Number(volumeRange.value);
   const tier=tierFor(verticalCount,volume);
   setText('volumeValue',dollars(volume));
+  volumeRange.setAttribute('aria-valuetext',volume===100?'100 million dollars or more':volume+' million dollars');
   setText('briefTitle',(productData[persona] || productData.capital).brief);
   setText('briefTier',tier.name+' fit');
   const briefList=document.getElementById('briefList');
@@ -196,13 +226,15 @@ function updateIntake(){
       'Recommended tier: '+tier.name+' at '+tier.price+' / mo launch'
     ].map(item=>'<li>'+item+'</li>').join('');
   }
-  const priceVerticals=document.getElementById('priceVerticals');
-  const priceVolume=document.getElementById('priceVolume');
-  if(priceVerticals && priceVolume){
-    priceVerticals.value=String(verticalCount);
-    priceVolume.value=String(volume);
-    updatePricing();
-  }
+  updatePricing();
+}
+function initPricingFromQuery(){
+  if(get('intakeForm'))return;
+  const params=new URLSearchParams(location.search);
+  const families=queryInteger(params,'families',3);
+  const volume=queryInteger(params,'volume',100);
+  if(families!==null && get('priceVerticals'))get('priceVerticals').value=String(families);
+  if(volume!==null && get('priceVolume'))get('priceVolume').value=String(volume);
 }
 function initIntakeFromQuery(){
   const intakePersona=document.getElementById('intakePersona');
@@ -220,13 +252,15 @@ function initIntakeFromQuery(){
     intakeInputs.forEach(input=>{input.checked=families===3 || input.value===intakePersona.value});
   }
   pendingFamilyCount=families===2 ? 2 : 0;
+  syncPrimaryProduct();
 }
-function prepareBrief(){
+function prepareBrief(event){
+  event.preventDefault();
   const intakePersona=document.getElementById('intakePersona');
   const volumeRange=document.getElementById('volumeRange');
   const currentStack=document.getElementById('currentStack');
   const email=document.getElementById('email');
-  if(!intakePersona || !volumeRange || !currentStack)return;
+  if(!intakePersona || !volumeRange || !currentStack || !event.currentTarget.reportValidity())return;
   const subs=selectedSubsystems();
   const volume=Number(volumeRange.value);
   if(pendingFamilyCount>subs.length)return;
@@ -245,8 +279,22 @@ function prepareBrief(){
     '',
     'Please follow up with founding customer access.'
   ].join('\n');
-  setText('briefStatus','Access brief prepared. Email opens with the room, volume, and proof requirements included.');
-  window.location.href='mailto:hello@bunmanage.com?subject='+encodeURIComponent('Early Access Configuration - BunManage')+'&body='+encodeURIComponent(body);
+  get('briefText').value=body;
+  get('openBriefEmail').href='mailto:hello@bunmanage.com?subject='+encodeURIComponent('Early Access Configuration - BunManage')+'&body='+encodeURIComponent(body);
+  get('briefDraft').hidden=false;
+  setText('briefStatus','Your draft is ready. Nothing has been sent.');
+  get('openBriefEmail').focus();
+}
+async function copyBrief(){
+  const field=get('briefText');
+  try{
+    await navigator.clipboard.writeText(field.value);
+    setText('briefStatus','Brief copied. Paste it into your email and send it when ready.');
+  }catch{
+    field.focus();
+    field.select();
+    setText('briefStatus','Select and copy the email body, then paste it into your email.');
+  }
 }
 function init(){
   document.querySelectorAll('[data-domain-switch]').forEach(button=>{
@@ -266,8 +314,8 @@ function init(){
       updateIntake();
     });
   });
-  const intakePersona=document.getElementById('intakePersona');
-  if(intakePersona)intakePersona.addEventListener('change',updateIntake);
+  const intakePersona=get('intakePersona');
+  if(intakePersona)intakePersona.addEventListener('change',()=>{syncPrimaryProduct();updateIntake()});
   const volumeRange=document.getElementById('volumeRange');
   if(volumeRange)volumeRange.addEventListener('input',updateIntake);
   const currentStack=document.getElementById('currentStack');
@@ -276,8 +324,16 @@ function init(){
   if(priceVerticals)priceVerticals.addEventListener('input',updatePricing);
   const priceVolume=document.getElementById('priceVolume');
   if(priceVolume)priceVolume.addEventListener('input',updatePricing);
-  const prepare=document.getElementById('prepareBrief');
-  if(prepare)prepare.addEventListener('click',prepareBrief);
+  get('intakeForm')?.addEventListener('submit',prepareBrief);
+  get('copyBrief')?.addEventListener('click',copyBrief);
+  get('email')?.addEventListener('input',clearDraft);
+  get('useOneFamily')?.addEventListener('click',()=>{pendingFamilyCount=0;updateIntake();get('prepareBrief')?.focus()});
+  const menu=document.querySelector('.customer-menu');
+  if(menu){
+    menu.addEventListener('keydown',event=>{if(event.key==='Escape' && menu.open){event.preventDefault();menu.open=false;menu.querySelector('summary').focus()}});
+    document.addEventListener('click',event=>{if(menu.open && !menu.contains(event.target))menu.open=false});
+  }
+  initPricingFromQuery();
   initIntakeFromQuery();
   const startingProduct=document.body.dataset.product || 'capital';
   if(document.querySelector('[data-domain-switch]'))setDomain(startingProduct);

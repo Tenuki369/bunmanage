@@ -18,8 +18,8 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="bm-header">
-  <a class="bm-brand" href="/" aria-label="BUNManage home">
-    <img src="/assets/bun-ligature.png" alt="" width="104" height="42">
+  <a class="bm-brand" href="/">
+    <img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42">
     <span class="bm-brand-word">MANAGE</span>
   </a>
   <nav class="bm-nav" aria-label="Primary navigation">
@@ -28,19 +28,18 @@
     <a class="active" href="/pricing" aria-current="page">Pricing</a>
     <a href="/#company">Company</a>
   </nav>
-  <div class="bm-header-actions">
-    <a class="bm-sign-in" href="/">Home</a>
-    <a class="bm-button bm-button-small" href="/#intake">Build your network <span aria-hidden="true">→</span></a>
+  <div class="bm-header-actions"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing" aria-current="page">Pricing</a><a href="/intake">Request access</a></nav></details>
+    <a class="bm-button bm-button-small" href="/intake">Build your network <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="pricing-hero-v2">
     <div class="pricing-hero-copy">
       <p class="bm-kicker">Founding customer pricing</p>
       <h1>Price the network you need now<span aria-hidden="true">.</span></h1>
       <p>Start with one product family. Add capacity when more operational handoffs need the same accountable record.</p>
-      <div class="discount-line"><b>20% launch discount</b><span>Standard pricing shown beside every estimate.</span></div>
+      <div class="discount-line"><b>About 20% below standard</b><span>Standard pricing shown beside every estimate.</span></div>
     </div>
 
     <div class="pricing-calculator-v2" aria-label="BUNManage pricing calculator">
@@ -68,7 +67,7 @@
         <span id="unlockTwo">Cross-product records</span>
         <span id="unlockThree">Network rollout support</span>
       </div>
-      <a class="bm-button calculator-cta" id="pricingIntakeLink" href="/intake">Build this network <span aria-hidden="true">→</span></a>
+      <a class="bm-button calculator-cta" id="pricingIntakeLink" aria-disabled="true">Build this network <span aria-hidden="true">→</span></a><noscript><p><a href="/intake">Open intake without an estimate</a>.</p></noscript>
     </div>
   </section>
 
@@ -90,13 +89,13 @@
       <div class="tier-table-row featured" role="row">
         <div role="cell"><b>Growth</b><small>Standard $1,249</small></div>
         <div role="cell"><strong>$999</strong><small>/ month</small></div>
-        <div role="cell">Two product families<br>Up to $50M monthly routed volume</div>
+        <div role="cell">Two product families, or more than $5M monthly routed volume. Applies up to $50M and fewer than three families.</div>
         <div role="cell">Work crossing teams, systems, or financial responsibility.</div>
       </div>
       <div class="tier-table-row" role="row">
         <div role="cell"><b>Network</b><small>Standard $2,499</small></div>
         <div role="cell"><strong>$1,999</strong><small>/ month</small></div>
-        <div role="cell">Three product families<br>More than $50M monthly routed volume</div>
+        <div role="cell">Three product families, or more than $50M monthly routed volume.</div>
         <div role="cell">A coordinated rollout across capital, logistics, and specialist work.</div>
       </div>
     </div>
@@ -118,7 +117,7 @@
     <p class="bm-kicker">Build the starting point</p>
     <h2>Map the first handoff in four answers.</h2>
     <p>Choose the product family, connected work, routed volume, and current operating system. We will prepare the recommended configuration before asking for a call.</p>
-    <a class="bm-button" href="/#intake">Build your network <span aria-hidden="true">→</span></a>
+    <a class="bm-button" href="/intake">Build your network <span aria-hidden="true">→</span></a>
   </section>
 </main>
 

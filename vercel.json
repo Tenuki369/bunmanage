@@ -27,8 +27,7 @@
     { "src": "/specialist-work", "dest": "/specialist-work.html" },
     { "src": "/pricing", "dest": "/pricing.html" },
     { "src": "/intake", "dest": "/intake.html" },
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/", "dest": "/index.html" }
   ],
   "headers": [
     {

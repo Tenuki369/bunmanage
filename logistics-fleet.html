@@ -19,28 +19,28 @@
 <body data-product="logistics">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-nav">
-  <a class="brand" href="/" aria-label="BunManage home"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Audit-grade ledger</span></span></a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Business Utility Network</span></span></a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="/">Proof Layer</a><a href="/capital-operations">Capital</a><a class="active" href="/logistics-fleet">Logistics</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
+    <a href="/">Proof Layer</a><a href="/capital-operations">Capital</a><a class="active" href="/logistics-fleet" aria-current="page">Logistics</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
   </nav>
-  <div class="nav-cta"><span class="status">Move Room</span><a class="btn primary" href="/intake?product=logistics">Build brief</a></div>
+  <div class="nav-cta"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav></details><span class="status">Move Room</span><a class="btn primary" href="/intake?product=logistics">Build brief</a></div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="section hero product-hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Move Room</div>
-        <h1>The room for freight that has to become billable.</h1>
+        <div class="eyebrow">Logistics &amp; Fleet</div>
+        <h1>From dispatch to proof of delivery and billing.</h1>
         <p class="lede">Freight work breaks between dispatch reality and finance readiness. BunManage keeps the load, carrier proof, exception owner, margin signal, and settlement packet together before the invoice asks for trust.</p>
         <div class="product-kicker"><span>Dispatch context</span><span>Carrier docs</span><span>Margin events</span><span>Settlement handoff</span></div>
         <div class="hero-actions"><a class="btn primary" href="/intake?product=logistics">Build freight brief</a><a class="btn dark" href="/pricing?product=logistics">Model pricing</a></div>
       </div>
       <article class="workspace-shell" aria-label="Logistics workspace preview">
-        <div class="workspace-rail"><button class="rail-btn active" type="button" aria-label="Load rail"><span class="rail-icon">></span><span>Load</span></button><button class="rail-btn" type="button" aria-label="Document rail"><span class="rail-icon">#</span><span>Docs</span></button><button class="rail-btn" type="button" aria-label="Lane rail"><span class="rail-icon">=</span><span>Lane</span></button><button class="rail-btn" type="button" aria-label="Billing rail"><span class="rail-icon">$</span><span>Bill</span></button></div>
+        <div class="workspace-rail" aria-hidden="true"><span class="rail-btn active"><span class="rail-icon">></span><span>Load</span></span><span class="rail-btn"><span class="rail-icon">#</span><span>Docs</span></span><span class="rail-btn"><span class="rail-icon">=</span><span>Lane</span></span><span class="rail-btn"><span class="rail-icon">$</span><span>Bill</span></span></div>
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="cmd">Dispatch rail + settlement proof</span></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="demo-tag">Interactive demo · Sample data</span></div>
           <div class="subheader"><div><b id="workspaceMetricOne">18</b><span id="workspaceMetricOneLabel">Active exceptions</span></div><div><b id="workspaceMetricTwo">96.4%</b><span id="workspaceMetricTwoLabel">Target lane compliance</span></div><div><b id="workspaceMetricThree">7</b><span id="workspaceMetricThreeLabel">Carrier scorecards due</span></div></div>
-          <div class="records" id="records"></div>
+          <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
         <aside class="record-drawer" id="recordDrawer" aria-live="polite">
           <small id="drawerLabel">Exception Desk</small>
@@ -70,7 +70,7 @@
         <article class="module-card"><small>Carrier Receipt</small><h3>What proof did the load earn?</h3><p>POD, notes, documents, timestamps, and carrier commitments stay tied to the load record.</p></article>
         <article class="module-card"><small>Settlement Packet</small><h3>What can finance trust?</h3><p>Delivery state, margin changes, approvals, and evidence arrive ready for invoice and payout review.</p></article>
       </div>
-      <div class="action-row"><a class="btn primary" href="/intake?product=logistics">Build freight brief</a><a class="btn dark" href="/capital-operations">See Money Room</a></div>
+      <div class="action-row"><a class="btn primary" href="/intake?product=logistics">Build freight brief</a><a class="btn dark" href="/capital-operations">Explore Capital Operations</a></div>
     </div>
   </section>
 </main>
