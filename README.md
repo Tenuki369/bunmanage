@@ -1,10 +1,5 @@
 # BunManage
 
-**The operating proof layer.** - by Bains Fund Management LLC
+Early-access workflow pilots from Bains Fund Management LLC. The public site contains fictional, interactive examples and a nonbinding pricing estimator, not an operational payments, escrow, or audit system.
 
-Money, movement, and specialist delivery become ledger-backed receipts.
-
-🌐 [bunmanage.com](https://bunmanage.com)
-
----
-© 2026 Bains Fund Management LLC. BunManage™ is a trademark of Bains Fund Management LLC.
+Production: https://www.bunmanage.com

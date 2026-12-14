@@ -45,12 +45,12 @@ const server = http.createServer(async (req,res)=>{
     const go = async route=>{const response=await p.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,route);await p.locator('h1').waitFor()};
     const click = async loc=>{await loc.click();await p.waitForLoadState('domcontentloaded');};
     const assertShell=async route=>{
-      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12-enquiry',route);
-      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12-enquiry',route);
+      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12-evidence',route);
+      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12-evidence',route);
       assert.equal(await p.locator('.site-nav,.nav-links,.brand-line').count(),0,route+' legacy chrome');
       assert.equal(await p.locator('body.brand-home').count(),1,route+' missing brand');
-      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12-enquiry');
-      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12-enquiry');
+      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12-evidence');
+      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12-evidence');
       assert.equal(await p.locator('.customer-menu nav [aria-current=page]').count(),1,route);
       const nav=await p.locator('.customer-menu nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname));
       assert.deepEqual(nav,pages);
@@ -79,14 +79,17 @@ const server = http.createServer(async (req,res)=>{
         await scan(route);
         const targets=await p.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>new URL(a.href)).filter(u=>u.origin===location.origin).map(u=>[u.pathname,u.hash]));
         for(const [pathname,hash] of targets){
-          assert.ok(pages.includes(pathname),route+' has unexpected target '+pathname);
+          assert.ok(pages.includes(pathname)||/^\/examples\/(capital|logistics|specialist)-handoff\.txt$/.test(pathname),route+' has unexpected target '+pathname);
           if(hash && pathname===route)assert.ok(await p.locator(hash).count(),route+' missing '+hash);
         }
         if(i>0 && i<4){
           assert.ok(await p.locator('.record-drawer').isVisible());
           assert.equal(await p.locator('.workspace-rail button').count(),0);
           const rows=p.locator('button.record');
-          assert.ok(await rows.count()>=3);
+          assert.equal(await rows.count(),2);
+          const sample=await p.request.get(base+await p.locator("a[download]").getAttribute("href"));
+          assert.equal(sample.status(),200);
+          assert.match(await sample.text(),/BLOCKED:[\s\S]*READY FOR HANDOFF:/);
           for(const row of await rows.all()){
             await row.press('Enter');
             assert.equal(await row.getAttribute('aria-pressed'),'true');
@@ -158,6 +161,21 @@ const server = http.createServer(async (req,res)=>{
       assert.deepEqual(await products(),['logistics','specialist']);
       assert.equal(await select('volumeRange'),'42');
       assert.equal(await select('currentStack'),'Custom internal system');
+      await click(p.locator('footer [data-intake-pricing]'));
+      assert.equal(await select('priceVerticals'),'2');
+      assert.equal(await select('priceVolume'),'42');
+      assert.equal(await p.locator('#tierName').textContent(),'Growth');
+      await click(p.locator('#pricingIntakeLink'));
+      assert.equal(await select('intakePersona'),'logistics');
+      assert.deepEqual(await products(),['logistics','specialist']);
+      assert.equal(await select('volumeRange'),'42');
+      assert.equal(await select('currentStack'),'Custom internal system');
+      await go('/pricing?families=1&volume=0');
+      assert.equal(await select('priceVolume'),'0');
+      for(const [vol,tier] of [[0,'Starter'],[5,'Starter'],[6,'Growth'],[50,'Growth'],[51,'Network'],[100,'Network']]){
+        await slider('priceVolume',vol);
+        assert.equal(await p.locator('#tierName').textContent(),tier);
+      }
       await go('/');
       const currentEstimate=p.locator('#fullPricingLink');
       await p.locator('#intakePersona').selectOption('specialist');
@@ -180,8 +198,10 @@ const server = http.createServer(async (req,res)=>{
       await p.locator('#intakePersona').selectOption('logistics');
       assert.deepEqual(await products(),['logistics']);
       await p.locator('#prepareBrief').click();
-      assert.equal(await p.locator('#email').evaluate(e=>e.validity.valueMissing),true);
-      assert.equal(await p.locator('#briefDraft').isVisible(),false);
+      assert.equal(await p.locator('#email').evaluate(e=>e.validity.valueMissing),false);
+      assert.equal(await p.locator('#briefDraft').isVisible(),true);
+      assert.match(await p.locator('#briefText').inputValue(),/pilot/);
+      assert.equal(await p.locator('#sendEnquiry').isVisible(),false);
       await p.locator('#email').fill('not-an-email');
       await p.locator('#prepareBrief').click();
       assert.equal(await p.locator('#email').evaluate(e=>e.validity.typeMismatch),true);
@@ -193,7 +213,7 @@ const server = http.createServer(async (req,res)=>{
       const body=await p.locator('#briefText').inputValue();
       assert.match(body,/qa@example\.test/);
       assert.match(body,/Starting product: Logistics & Fleet/);
-      assert.match(body,/Monthly routed volume: \$51M/);
+      assert.match(body,/Monthly value of work in scope: \$51M/);
       assert.match(body,/Custom internal system/);
       assert.match(body,/Network at \$1,999/);
       const mailto=new URL(await p.locator('#openBriefEmail').getAttribute('href'));
@@ -216,13 +236,13 @@ const server = http.createServer(async (req,res)=>{
         await go('/pricing?families='+family+'&volume='+volume);
         assert.equal(await p.locator('#tierName').textContent(),tier);
         await click(p.locator('#pricingIntakeLink'));
-        assert.equal(await p.locator('#briefTier').textContent(),tier+' fit');
+        assert.equal(await p.locator('#briefTier').textContent(),tier+' estimate');
         assert.equal(await select('volumeRange'),String(volume));
         if(family===2){await p.locator('input[name=subsystem][value=logistics]').check();assert.equal(await p.locator('#prepareBrief').isEnabled(),true);}
       }
       await go('/intake?families=0&volume=101&product=toString');
       assert.deepEqual(await products(),['capital']);
-      assert.equal(await select('volumeRange'),'8');
+      assert.equal(await select('volumeRange'),'0');
       await go('/#intake');
       await p.locator('#email').fill('qa@example.test');
       await p.locator('#prepareBrief').click();

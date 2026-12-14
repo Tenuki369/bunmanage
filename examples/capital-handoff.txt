@@ -1,0 +1,16 @@
+BUNMANAGE | Capital Operations | Illustrative handoff
+
+These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.
+
+BLOCKED: Payment request
+Owner: Controller
+Evidence: Invoice and approval matrix
+Blocker: Second approval is missing
+Next step: Confirm reviewer and request sign-off
+
+READY FOR HANDOFF: Payment request
+Owner: Finance Ops
+Evidence: Invoice and external payment reference recorded
+Next step: Reconcile in your accounting system
+
+Use this format: identify the record, owner, evidence, blocker and next step.

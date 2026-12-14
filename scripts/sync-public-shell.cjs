@@ -3,13 +3,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const release = 'network-2026-12-enquiry';
+const release = 'network-2026-12-evidence';
 const products = [
   ['/capital-operations','Capital Operations','capital'],
   ['/logistics-fleet','Logistics &amp; Fleet','logistics'],
   ['/specialist-work','Specialist Work','specialist'],
 ];
-const routes = [['/','Home'],...products,['/pricing','Pricing'],['/intake','Request access']];
+const routes = [['/','Home'],...products,['/pricing','Pricing'],['/intake','Build a pilot brief']];
 const active = (url,current)=>url===current?' aria-current="page"':'';
 const anchor = (url,label,current,attrs='')=>'<a href="'+url+'"'+active(url,current)+attrs+'>'+label+'</a>';
 const access = current=>{
@@ -18,10 +18,10 @@ const access = current=>{
 };
 const accessLink = (current,label,attrs='')=>anchor(access(current),label,current,
    attrs+(current==='/pricing'?' data-estimate-link':current==='/'?' data-home-access-link':''));
-const makeLinks = (current)=>routes.map(([url,label])=>url==='/intake'?accessLink(current,label):anchor(url,label,current)).join('');
+const makeLinks = (current)=>routes.map(([url,label])=>url==='/intake'?accessLink(current,label):anchor(url,label,current,url==='/pricing'&&current==='/intake'?' data-intake-pricing':'')).join('');
 function header(current){
-  const cta=current==='/intake'?anchor('/pricing','See pricing',current,' class="bm-button bm-button-small header-primary"'):
-    accessLink(current,'Request access',' class="bm-button bm-button-small header-primary"');
+  const cta=current==='/intake'?anchor('/pricing','See pricing',current,' data-intake-pricing class="bm-button bm-button-small header-primary"'):
+    accessLink(current,'Build a pilot brief',' class="bm-button bm-button-small header-primary"');
   return `<header class="bm-header public-header" data-site-shell="${release}">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
@@ -29,8 +29,8 @@ function header(current){
       <summary>Products</summary>
       <div class="product-menu-panel">${products.map(([url,label])=>anchor(url,label,current)).join('')}</div>
     </details>
-    ${anchor('/#platform','Platform',current)}
-    ${anchor('/pricing','Pricing',current)}
+    ${anchor('/#platform','Examples',current)}
+    ${anchor('/pricing','Pricing',current,current==='/intake'?' data-intake-pricing':'')}
     ${anchor('/#about','Company',current)}
   </nav>
   <div class="bm-header-actions">
@@ -43,7 +43,7 @@ function footer(current){
   return `<footer class="bm-footer public-footer" id="company" data-site-shell="${release}">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
   <nav aria-label="Footer">${makeLinks(current)}</nav>
-  <span>Bains Fund Management LLC · Private beta 2026</span>
+  <span>Bains Fund Management LLC · Early access</span>
 </footer>`;
 }
 for(const [url] of routes){

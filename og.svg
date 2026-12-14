@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">BunManage - Audit-grade operating systems</title>
-  <desc id="desc">Money, movement, and expert work become ledger-backed receipts.</desc>
+  <title id="title">BunManage - Know what’s ready before finance acts</title>
+  <desc id="desc">Sample handoffs for finance, freight and specialist teams.</desc>
   <rect width="1200" height="630" fill="#080a0d"/>
   <path d="M0 520 L1200 220" stroke="#151e2a" stroke-width="3"/>
   <path d="M0 430 L1200 130" stroke="#111821" stroke-width="2"/>
   <g transform="translate(690 98)">
     <rect x="0" y="0" width="86" height="434" fill="#111821" stroke="#f1c15b" stroke-opacity=".55"/>
-    <text x="43" y="192" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">AUDIT</text>
-    <text x="43" y="218" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">LEDGER</text>
-    <text x="43" y="244" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">SPINE</text>
+    <text x="43" y="192" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">HAND</text>
+    <text x="43" y="218" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">OFF</text>
+    <text x="43" y="244" fill="#f1c15b" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900" text-anchor="middle" letter-spacing="3">PROOF</text>
     <line x1="86" y1="78" x2="138" y2="78" stroke="#f1c15b" stroke-opacity=".55" stroke-width="2"/>
     <line x1="86" y1="217" x2="138" y2="217" stroke="#f1c15b" stroke-opacity=".55" stroke-width="2"/>
     <line x1="86" y1="356" x2="138" y2="356" stroke="#f1c15b" stroke-opacity=".55" stroke-width="2"/>
@@ -16,16 +16,16 @@
     <rect x="138" y="159" width="300" height="96" fill="#151e2a" stroke="#77a7ff" stroke-width="2"/>
     <rect x="138" y="298" width="300" height="96" fill="#151e2a" stroke="#72d1c2" stroke-width="2"/>
     <text x="160" y="62" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="900">Specialist Work</text>
-    <text x="160" y="90" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Milestones / escrow / verification</text>
+    <text x="160" y="90" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Scope / evidence / acceptance</text>
     <text x="160" y="201" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="900">Logistics</text>
-    <text x="160" y="229" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Dispatch / tracking / asset flow</text>
+    <text x="160" y="229" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Delivery / evidence / billing review</text>
     <text x="160" y="340" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="900">Capital</text>
-    <text x="160" y="368" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Ledger / reconciliation / settlement</text>
+    <text x="160" y="368" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="15">Approvals / evidence / finance review</text>
   </g>
   <text x="74" y="118" fill="#72d1c2" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="4">BUNMANAGE PRIVATE BETA</text>
-  <text x="72" y="245" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">AUDIT-GRADE</text>
-  <text x="72" y="336" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">OPERATING</text>
-  <text x="72" y="427" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">SYSTEMS.</text>
+  <text x="72" y="245" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">KNOW WHAT’S</text>
+  <text x="72" y="336" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">READY FOR</text>
+  <text x="72" y="427" fill="#eef4f8" font-family="Inter, Arial, sans-serif" font-size="82" font-weight="900">REVIEW.</text>
   <rect x="78" y="466" width="430" height="5" fill="#72d1c2"/>
-  <text x="78" y="525" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="24">Money, movement, and expert work become ledger-backed receipts.</text>
+  <text x="78" y="525" fill="#91a0ad" font-family="Inter, Arial, sans-serif" font-size="24">Sample handoffs for finance, freight and specialist teams.</text>
 </svg>

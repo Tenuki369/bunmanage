@@ -34,7 +34,7 @@ function normalize(body) {
     || !Object.hasOwn(PRODUCTS,product) || !Array.isArray(products)
     || products.length < 1 || products.length > 3 || new Set(products).size !== products.length
     || !products.includes(product) || products.some(name => !Object.hasOwn(PRODUCTS,name))
-    || !STACKS.includes(stack) || !Number.isInteger(volume) || volume < 1 || volume > 100
+    || !STACKS.includes(stack) || !Number.isInteger(volume) || volume < 0 || volume > 100
     || typeof requestId !== 'string' || !UUID.test(requestId)
     || typeof token !== 'string' || !token.length || token.length > 2048
     || website !== '') return null;
@@ -100,14 +100,14 @@ function createHandler({ env = process.env, request = fetch } = {}) {
       }
       const plan = input.products.length >= 3 || input.volume > 50 ? 'Network'
         : input.products.length >= 2 || input.volume > 5 ? 'Growth' : 'Starter';
-      const volume = input.volume === 100 ? '$100M+' : '$'+input.volume+'M';
+      const volume = input.volume === 0 ? 'Under $1M' : input.volume === 100 ? '$100M+' : '$'+input.volume+'M';
       const text = [
         'New BunManage access request',
         '',
         'Work email: '+input.email,
         'Starting product: '+PRODUCTS[input.product],
         'Products: '+input.products.map(key=>PRODUCTS[key]).join(', '),
-        'Monthly routed volume: '+volume,
+        'Monthly value of work in scope: '+volume,
         'Current system: '+input.stack,
         'Estimated plan: '+plan,
         'Reference: '+input.requestId,

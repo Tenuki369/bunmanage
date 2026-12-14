@@ -1,72 +1,98 @@
 'use strict';
 
 const productData={
-  capital:{
-    label:'Capital Operations',
-    mode:'Capital Operations',
-    brief:'Capital Operations Pilot',
-    summary:'Capital Operations keeps requests, approvals, bank references, and reconciliation on one accountable record.',
-    route:'/capital-operations',
-    heroTitle:'Money has to explain itself.',
-    heroCopy:'Start with the Money Room when approvals, settlement, reconciliation, and close evidence are the daily drag. BunManage turns each money movement into a receipt chain.',
-    heroMetrics:['42','Approval records waiting for owner action','$1.8M','Settlement value held behind proof','0','Target unmatched exports after rollout'],
-    metrics:['42','Open approvals','$1.8M','Pending settlement','0','Unmatched exports'],
-    records:[
-      {title:'Vendor payout approval',body:'Docs verified. Waiting on controller approval before release.',status:'Approval',risk:'High',owner:'Controller',receipt:'policy_check.passed',next:'Approve or return for more evidence',desk:'Approval Desk'},
-      {title:'Client invoice reconciliation',body:'Three payments matched to ledger entries and ready for close export.',status:'Matched',risk:'Ready',owner:'Finance Ops',receipt:'match_state.ready',next:'Include in close packet',desk:'Match Drawer'},
-      {title:'Entity transfer review',body:'Banking reference attached and counterparty evidence retained for audit.',status:'Review',risk:'Today',owner:'Treasury',receipt:'entity_transfer.review',next:'Second approval required',desk:'Close Packet'}
+  "capital": {
+    "label": "Capital Operations",
+    "mode": "Capital Operations",
+    "brief": "Capital Operations Pilot Brief",
+    "summary": "Start where a payment request loses its approval context. Model what the reviewer needs before the request moves to your existing finance system.",
+    "route": "/capital-operations",
+    "records": [
+      {
+        "title": "Payment request: blocked",
+        "body": "Second approval is missing.",
+        "status": "Blocked",
+        "risk": "Owner action",
+        "owner": "Controller",
+        "receipt": "Invoice and approval matrix",
+        "next": "Confirm reviewer and request sign-off",
+        "desk": "Illustrative · Blocked"
+      },
+      {
+        "title": "Payment request: ready for handoff",
+        "body": "Reviewed in this example. No action was taken on your behalf.",
+        "status": "Ready",
+        "risk": "Human review",
+        "owner": "Finance Ops",
+        "receipt": "Invoice and external payment reference recorded",
+        "next": "Reconcile in your accounting system",
+        "desk": "Illustrative · Ready"
+      }
     ]
   },
-  logistics:{
-    label:'Logistics & Fleet',
-    mode:'Logistics & Fleet',
-    brief:'Logistics & Fleet Pilot',
-    summary:'Logistics & Fleet connects dispatch, delivery evidence, exceptions, billing, and carrier settlement.',
-    route:'/logistics-fleet',
-    heroTitle:'Freight has to become billable.',
-    heroCopy:'Start with the Move Room when dispatch truth and invoice truth keep separating. BunManage keeps load state, carrier proof, exception owner, and settlement handoff in one receipt chain.',
-    heroMetrics:['18','Load exceptions with named owners','96.4%','Target lane compliance after proof capture','<24h','Exception review target for pilot lanes'],
-    metrics:['18','Active exceptions','96.4%','Target lane compliance','7','Carrier scorecards due'],
-    records:[
-      {title:'Load BM-2841 exception',body:'Late document uploaded by carrier and assigned before billing handoff.',status:'Exception',risk:'Owner',owner:'Dispatch Lead',receipt:'load_receipt.exception',next:'Confirm POD and release billing packet',desk:'Exception Desk'},
-      {title:'Lane margin review',body:'Fuel variance and accessorial note attached to settlement context.',status:'Margin',risk:'Review',owner:'Lane Manager',receipt:'margin_signal.attached',next:'Approve margin adjustment',desk:'Carrier Receipt'},
-      {title:'Asset status update',body:'Delivery event confirmed and ready to become invoice context.',status:'Closed',risk:'Ready',owner:'Billing Ops',receipt:'load_receipt.ready',next:'Send to settlement packet',desk:'Settlement Packet'}
+  "logistics": {
+    "label": "Logistics & Fleet",
+    "mode": "Logistics & Fleet",
+    "brief": "Logistics & Fleet Pilot Brief",
+    "summary": "Start where billing waits for dispatch. Model how delivery evidence and disputed charges get handed to the person who can resolve them.",
+    "route": "/logistics-fleet",
+    "records": [
+      {
+        "title": "Delivered load: blocked",
+        "body": "Signed POD is missing.",
+        "status": "Blocked",
+        "risk": "Owner action",
+        "owner": "Dispatch Lead",
+        "receipt": "Delivery note; signed POD missing",
+        "next": "Ask carrier for signed POD",
+        "desk": "Illustrative · Blocked"
+      },
+      {
+        "title": "Delivered load: ready for handoff",
+        "body": "Reviewed in this example. No action was taken on your behalf.",
+        "status": "Ready",
+        "risk": "Human review",
+        "owner": "Billing Ops",
+        "receipt": "Signed POD and agreed charges recorded",
+        "next": "Prepare invoice in your billing system",
+        "desk": "Illustrative · Ready"
+      }
     ]
   },
-  specialist:{
-    label:'Specialist Work',
-    mode:'Specialist Work',
-    brief:'Specialist Work Pilot',
-    summary:'Specialist Work keeps scope, delivery evidence, client acceptance, revisions, and release conditions together.',
-    route:'/specialist-work',
-    heroTitle:'Done has to prove itself.',
-    heroCopy:'Start with the Make Room when scope, acceptance, and payout live in different stories. BunManage binds milestone evidence to client decision and release gates.',
-    heroMetrics:['11','Milestones waiting on client decision','$420K','Payout value gated behind acceptance','5','Proof packets needing review'],
-    metrics:['11','Milestones in review','$420K','Payouts gated','5','Client approvals needed'],
-    records:[
-      {title:'Advisory milestone approval',body:'Evidence packet attached and client review state captured.',status:'Milestone',risk:'Review',owner:'Client Sponsor',receipt:'milestone_evidence.sent',next:'Accept or request revision',desk:'Evidence Room'},
-      {title:'Escrow release condition',body:'Scope completion awaiting second approval before funds can release.',status:'Payout',risk:'Blocked',owner:'Engagement Lead',receipt:'release_gate.blocked',next:'Resolve missing approval',desk:'Release Gate'},
-      {title:'Specialist onboarding',body:'W-9 and contract records synced to engagement receipt.',status:'Complete',risk:'Ready',owner:'Ops Admin',receipt:'specialist.ready',next:'Open milestone room',desk:'Client Record'}
-    ]
-  },
-  control:{
-    label:'Risk Rail',
-    mode:'Control mode',
-    brief:'Control Review',
-    heroTitle:'Risk needs one place to land.',
-    heroCopy:'Use the Risk Rail when exceptions, missing proof, and policy breaks cut across rooms. BunManage turns loose operational risk into named work.',
-    heroMetrics:['7','Cross-room exceptions open','3','Release gates blocked','100%','Receipts keep owner and source proof'],
-    metrics:['7','Open control issues','3','Blocked releases','100%','Owner assignment target'],
-    records:[
-      {title:'Missing proof sweep',body:'Records with release pressure but incomplete source evidence.',status:'Review',risk:'High',owner:'Control Lead',receipt:'control_sweep.open',next:'Collect proof or block release',desk:'Risk Rail'},
-      {title:'Duplicate reference alert',body:'Potential reused bank reference found across two payout requests.',status:'Exception',risk:'High',owner:'Controller',receipt:'duplicate_ref.flagged',next:'Verify counterparty and account',desk:'Policy Watch'},
-      {title:'Aging exception queue',body:'Freight and capital records over target review window.',status:'Review',risk:'Owner',owner:'Ops Lead',receipt:'aging_queue.ready',next:'Assign room owners',desk:'Exception Aging'}
+  "specialist": {
+    "label": "Specialist Work",
+    "mode": "Specialist Work",
+    "brief": "Specialist Work Pilot Brief",
+    "summary": "Start where “done” means different things to the client and delivery team. Model how the acceptance decision reaches finance.",
+    "route": "/specialist-work",
+    "records": [
+      {
+        "title": "Client milestone: blocked",
+        "body": "Client sign-off is missing.",
+        "status": "Blocked",
+        "risk": "Owner action",
+        "owner": "Client Sponsor",
+        "receipt": "Deliverable and acceptance criteria listed",
+        "next": "Ask client to accept or request a revision",
+        "desk": "Illustrative · Blocked"
+      },
+      {
+        "title": "Client milestone: ready for handoff",
+        "body": "Reviewed in this example. No action was taken on your behalf.",
+        "status": "Ready",
+        "risk": "Human review",
+        "owner": "Finance Ops",
+        "receipt": "Client acceptance and scope reference recorded",
+        "next": "Review payment in your existing system",
+        "desk": "Illustrative · Ready"
+      }
     ]
   }
 };
 
 const intakeProducts=['capital','logistics','specialist'];
 let pendingFamilyCount=0;
+let pricingFamilyChanged=false;
 let previousPersona='capital';
 let deliveryDraft=null;
 let deliveryConfig=null;
@@ -103,14 +129,14 @@ function clearDraft(){
 function intakeProduct(value){return intakeProducts.includes(value) ? value : null}
 function queryInteger(params,key,max){
   const value=params.get(key);
-  return /^[1-9][0-9]*$/.test(value ?? '') && Number(value)<=max ? Number(value) : null;
+  return /^(0|[1-9][0-9]*)$/.test(value ?? '') && Number(value)<=max ? Number(value) : null;
 }
 
-function dollars(value){return value>=100?'$100M+':'$'+value+'M'}
+function dollars(value){return value===0?'Under $1M':value>=100?'$100M+':'$'+value+'M'}
 function tierFor(verticals,volume){
-  if(verticals>=3 || volume>50)return {name:'Network',price:'$1,999',standard:'$2,499',note:'Network fits all three product families or routed volume above $50M, with rollout planning and dedicated implementation support.'};
-  if(verticals>=2 || volume>5)return {name:'Growth',price:'$999',standard:'$1,249',note:'Growth fits two active product families or routed volume above $5M, with cross-product records and priority mapping.'};
-  return {name:'Starter',price:'$399',standard:'$499',note:'Starter fits one product family and up to $5M in routed monthly volume.'};
+  if(verticals>=3 || volume>50)return {name:'Network',price:'$1,999',note:'Network fits all three product families or monthly value in scope above $50M, with broader scope to confirm.'};
+  if(verticals>=2 || volume>5)return {name:'Growth',price:'$999',note:'Growth fits two active product families or monthly value in scope above $5M, with additional scope to confirm.'};
+  return {name:'Starter',price:'$399',note:'Starter fits one product family and up to $5M in monthly value in scope.'};
 }
 function setText(id,value){const node=document.getElementById(id);if(node)node.textContent=value}
 function statusClass(value){return 'status-'+String(value || '').toLowerCase().replace(/[^a-z0-9]+/g,'-')}
@@ -129,9 +155,6 @@ function renderDrawer(record){
 function renderWorkspace(product){
   const data=productData[product] || productData.capital;
   setText('modeChip',data.mode);
-  setText('workspaceMetricOne',data.metrics[0]);setText('workspaceMetricOneLabel',data.metrics[1]);
-  setText('workspaceMetricTwo',data.metrics[2]);setText('workspaceMetricTwoLabel',data.metrics[3]);
-  setText('workspaceMetricThree',data.metrics[4]);setText('workspaceMetricThreeLabel',data.metrics[5]);
   const records=document.getElementById('records');
   if(records){
     records.innerHTML=data.records.map((row,index)=>'<button class="record'+(index===0?' active':'')+'" type="button" aria-controls="recordDrawer" aria-pressed="'+(index===0)+'" data-record-index="'+index+'"><div><strong>'+row.title+'</strong><small>'+row.body+'</small></div><span class="status-badge '+statusClass(row.status)+'">'+row.status+'</span><span class="status-badge '+statusClass(row.risk)+'">'+row.risk+'</span></button>').join('');
@@ -146,11 +169,6 @@ function renderWorkspace(product){
 }
 function setDomain(product){
   const data=productData[product] || productData.capital;
-  setText('heroTitle',data.heroTitle);
-  setText('heroCopy',data.heroCopy);
-  setText('heroMetricOne',data.heroMetrics[0]);setText('heroMetricOneLabel',data.heroMetrics[1]);
-  setText('heroMetricTwo',data.heroMetrics[2]);setText('heroMetricTwoLabel',data.heroMetrics[3]);
-  setText('heroMetricThree',data.heroMetrics[4]);setText('heroMetricThreeLabel',data.heroMetrics[5]);
   document.querySelectorAll('[data-domain-switch]').forEach(button=>{
     const selected=button.dataset.domainSwitch===product;
     button.classList.toggle('active',selected);
@@ -174,11 +192,10 @@ function syncPricing(verticals,volume){
   const tier=tierFor(verticals,volume);
   setText('priceVerticalsValue',String(verticals));
   setText('priceVolumeValue',dollars(volume));
-  get('priceVolume')?.setAttribute('aria-valuetext',volume===100?'100 million dollars or more':volume+' million dollars');
+  get('priceVolume')?.setAttribute('aria-valuetext',volume===0?'Under one million dollars':volume===100?'100 million dollars or more':volume+' million dollars');
   get('priceVerticals')?.setAttribute('aria-valuetext',verticals+(verticals===1?' product family':' product families'));
   setText('tierName',tier.name);
   setText('tierPrice',tier.price);
-  setText('tierStandard',tier.standard);
   setText('tierNote',tier.note);
   const handoff=document.getElementById('pricingIntakeLink');
   if(handoff){
@@ -186,6 +203,12 @@ function syncPricing(verticals,volume){
     const params=new URLSearchParams({families:String(verticals),volume:String(volume)});
     const product=intakeProduct(get('intakePersona')?.value || origin.get('product'));
     if(product)params.set('product',product);
+    const originProducts=(origin.get('products') || '').split(',');
+    const exact=get('intakePersona') ? selectedSubsystems() : originProducts;
+    if(!pricingFamilyChanged && product && exact.length===verticals && new Set(exact).size===exact.length &&
+       exact.every(intakeProduct) && exact.includes(product)) params.set('products',exact.join(','));
+    const stack=get('currentStack') ? String(get('currentStack').selectedIndex) : origin.get('stack');
+    if(/^[0-3]$/.test(stack??''))params.set('stack',stack);
     const intakeUrl='/intake?'+params.toString();
     handoff.href=intakeUrl;
     document.querySelectorAll('[data-estimate-link]').forEach(link=>{link.href=intakeUrl});
@@ -223,18 +246,24 @@ function updateIntake(){
   const volume=Number(volumeRange.value);
   const tier=tierFor(verticalCount,volume);
   setText('volumeValue',dollars(volume));
-  volumeRange.setAttribute('aria-valuetext',volume===100?'100 million dollars or more':volume+' million dollars');
+  volumeRange.setAttribute('aria-valuetext',volume===0?'Under one million dollars':volume===100?'100 million dollars or more':volume+' million dollars');
   setText('briefTitle',(productData[persona] || productData.capital).brief);
-  setText('briefTier',tier.name+' fit');
+  setText('briefTier',tier.name+' estimate');
   const briefList=document.getElementById('briefList');
   if(briefList){
     briefList.innerHTML=[
       'Starting product: '+(productData[persona] || productData.capital).label,
-      'Products sharing context: '+subs.map(s=>(productData[s] || productData.capital).label).join(', ')+(needsAnotherFamily ? ' (choose one more)' : ''),
-      'Monthly routed volume: '+dollars(volume),
+      'Workflows in scope: '+subs.map(s=>(productData[s] || productData.capital).label).join(', ')+(needsAnotherFamily ? ' (choose one more)' : ''),
+      'Monthly value of work in scope: '+dollars(volume),
       'Current system: '+currentStack.value,
-      'Recommended tier: '+tier.name+' at '+tier.price+' / mo launch'
+      'Indicative estimate: '+tier.name+' at '+tier.price+' / month'
     ].map(item=>'<li>'+item+'</li>').join('');
+  }
+  const pricingReturn=document.querySelectorAll('[data-intake-pricing]');
+  if(pricingReturn.length){
+    const params=new URLSearchParams({product:persona,families:String(verticalCount),volume:String(volume),stack:String(currentStack.selectedIndex)});
+    if(!needsAnotherFamily)params.set('products',subs.join(','));
+    pricingReturn.forEach(link=>{link.href='/pricing?'+params.toString()});
   }
   if(document.body.dataset.product==='capital' && document.querySelector('[data-domain-switch]')){
     const params=new URLSearchParams({product:persona,products:subs.join(','),volume:String(volume),stack:String(currentStack.selectedIndex)});
@@ -288,23 +317,24 @@ function prepareBrief(event){
   const body=[
     'Hi BunManage team,',
     '',
-    'I built a BunManage access brief from the public intake.',
+    'I would like to discuss an early-access workflow pilot.',
     '',
-    'Email: '+(email ? email.value : ''),
+    ...(email?.value ? ['Reply email: '+email.value] : []),
     'Starting product: '+(productData[intakePersona.value] || productData.capital).label,
-    'Products sharing context: '+subs.map(s=>(productData[s] || productData.capital).label).join(', '),
-    'Monthly routed volume: '+dollars(volume),
+    'Workflows in scope: '+subs.map(s=>(productData[s] || productData.capital).label).join(', '),
+    'Monthly value of work in scope: '+dollars(volume),
     'Current system: '+currentStack.value,
-    'Recommended tier: '+tier.name+' at '+tier.price+' / mo launch',
+    'Indicative estimate: '+tier.name+' at '+tier.price+' / month',
     '',
-    'Please follow up with founding customer access.'
+    'Please confirm whether this is a fit and outline the proposed scope, fees, and next steps.'
   ].join('\n');
   get('briefText').value=body;
-  get('openBriefEmail').href='mailto:hello@bunmanage.com?subject='+encodeURIComponent('Early Access Configuration - BunManage')+'&body='+encodeURIComponent(body);
+  get('openBriefEmail').href='mailto:hello@bunmanage.com?subject='+encodeURIComponent('BunManage pilot enquiry')+'&body='+encodeURIComponent(body);
   get('briefDraft').hidden=false;
   get('sendEnquiry').hidden=true;
   setText('draftInstructions','Nothing has been sent. Open a draft in your email app, or copy it into webmail for hello@bunmanage.com.');
-  if(window.crypto?.randomUUID){
+  if(!email?.value) deliveryDraft=null;
+  if(email?.value && window.crypto?.randomUUID){
     const fields={email:email.value,product:intakePersona.value,products:subs,stack:currentStack.value,volume};
     const prior=deliveryDraft;
     deliveryDraft={fields,requestId:JSON.stringify(prior?.fields)===JSON.stringify(fields)?prior.requestId:crypto.randomUUID()};
@@ -316,7 +346,7 @@ function prepareBrief(event){
     });
   }
   setText('briefStatus','Your draft is ready. Nothing has been sent.');
-  get('openBriefEmail').focus();
+  get('briefStatus').focus();
 }
 function loadDeliveryConfig(){
   if(!deliveryConfig){
@@ -435,7 +465,7 @@ function init(){
   const currentStack=document.getElementById('currentStack');
   if(currentStack)currentStack.addEventListener('change',updateIntake);
   const priceVerticals=document.getElementById('priceVerticals');
-  if(priceVerticals)priceVerticals.addEventListener('input',updatePricing);
+  if(priceVerticals)priceVerticals.addEventListener('input',()=>{pricingFamilyChanged=true;updatePricing()});
   const priceVolume=document.getElementById('priceVolume');
   if(priceVolume)priceVolume.addEventListener('input',updatePricing);
   get('intakeForm')?.addEventListener('submit',prepareBrief);
