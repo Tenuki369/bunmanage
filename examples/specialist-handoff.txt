@@ -1,0 +1,16 @@
+BUNMANAGE | Specialist Work | Illustrative handoff
+
+These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.
+
+BLOCKED: Client milestone
+Owner: Client Sponsor
+Evidence: Deliverable and acceptance criteria listed
+Blocker: Client sign-off is missing
+Next step: Ask client to accept or request a revision
+
+READY FOR HANDOFF: Client milestone
+Owner: Finance Ops
+Evidence: Client acceptance and scope reference recorded
+Next step: Review payment in your existing system
+
+Use this format: identify the record, owner, evidence, blocker and next step.

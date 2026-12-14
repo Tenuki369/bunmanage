@@ -1,0 +1,16 @@
+BUNMANAGE | Logistics & Fleet | Illustrative handoff
+
+These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.
+
+BLOCKED: Delivered load
+Owner: Dispatch Lead
+Evidence: Delivery note; signed POD missing
+Blocker: Signed POD is missing
+Next step: Ask carrier for signed POD
+
+READY FOR HANDOFF: Delivered load
+Owner: Billing Ops
+Evidence: Signed POD and agreed charges recorded
+Next step: Prepare invoice in your billing system
+
+Use this format: identify the record, owner, evidence, blocker and next step.

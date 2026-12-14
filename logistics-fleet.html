@@ -4,35 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Logistics & Fleet - BunManage</title>
-<meta name="description" content="BunManage Logistics & Fleet connects dispatch, carrier proof, exceptions, margins, and settlement handoff to one audit-grade ledger.">
+<meta name="description" content="Start where billing waits for dispatch. Model how delivery evidence and disputed charges get handed to the person who can resolve them.">
 <meta name="theme-color" content="#080a0d">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="Logistics & Fleet - BunManage">
-<meta property="og:description" content="Dispatch execution, carrier evidence, exception ownership, and settlement handoff for freight teams.">
+<meta property="og:description" content="Start where billing waits for dispatch. Model how delivery evidence and disputed charges get handed to the person who can resolve them.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.bunmanage.com/logistics-fleet">
 <meta property="og:image" content="https://www.bunmanage.com/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bunmanage.com/logistics-fleet">
 <link rel="icon" href="/assets/bun-ligature.png">
-<link rel="stylesheet" href="/styles.css?v=network-2026-12-enquiry">
+<link rel="stylesheet" href="/styles.css?v=network-2026-12-evidence">
 </head>
 <body class="brand-home brand-page product-page" data-product="logistics">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="bm-header public-header" data-site-shell="network-2026-12-enquiry">
+<header class="bm-header public-header" data-site-shell="network-2026-12-evidence">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
     <details class="product-menu">
       <summary>Products</summary>
       <div class="product-menu-panel"><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a></div>
     </details>
-    <a href="/#platform">Platform</a>
+    <a href="/#platform">Examples</a>
     <a href="/pricing">Pricing</a>
     <a href="/#about">Company</a>
   </nav>
   <div class="bm-header-actions">
-    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Request access</a></nav></details>
-    <a href="/intake?product=logistics" class="bm-button bm-button-small header-primary">Request access</a>
+    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Build a pilot brief</a></nav></details>
+    <a href="/intake?product=logistics" class="bm-button bm-button-small header-primary">Build a pilot brief</a>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -40,55 +40,50 @@
     <div class="container hero-grid">
       <div>
         <p class="bm-kicker">02 / Logistics &amp; Fleet</p>
-        <h1>From dispatch to proof of delivery and billing.</h1>
-        <p class="lede">See how dispatch, proof of delivery, and billing stay connected from the first load to settlement.</p>
-        <div class="product-kicker"><span>Dispatch context</span><span>Carrier docs</span><span>Margin events</span><span>Settlement handoff</span></div>
-        <div class="hero-actions"><a class="bm-button" href="/intake?product=logistics">Request access</a><a class="bm-text-link" href="/pricing?product=logistics">Estimate pricing</a></div>
+        <h1>Know which loads are ready to bill.</h1>
+        <p class="lede">Start where billing waits for dispatch. Model how delivery evidence and disputed charges get handed to the person who can resolve them.</p>
+        <div class="product-kicker"><span>Delivered load</span><span>Proof of delivery</span><span>Billing handoff</span></div>
+        <div class="hero-actions"><a class="bm-button" href="/intake?product=logistics">Build a pilot brief</a><a class="bm-text-link" href="/logistics-fleet#sample">Try the sample</a></div>
       </div>
-      <article class="workspace-shell" aria-label="Logistics workspace preview">
-        <div class="workspace-rail" aria-hidden="true"><span class="rail-btn active"><span class="rail-icon">></span><span>Load</span></span><span class="rail-btn"><span class="rail-icon">#</span><span>Docs</span></span><span class="rail-btn"><span class="rail-icon">=</span><span>Lane</span></span><span class="rail-btn"><span class="rail-icon">$</span><span>Bill</span></span></div>
+      <article id="sample" class="workspace-shell evidence-workspace" aria-label="Logistics workspace preview">
+
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="demo-tag">Interactive demo · Sample data</span></div>
-          <div class="subheader"><div><b id="workspaceMetricOne">18</b><span id="workspaceMetricOneLabel">Active exceptions</span></div><div><b id="workspaceMetricTwo">96.4%</b><span id="workspaceMetricTwoLabel">Target lane compliance</span></div><div><b id="workspaceMetricThree">7</b><span id="workspaceMetricThreeLabel">Carrier scorecards due</span></div></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Freight mode</span><span class="demo-tag">Interactive sample · Fictional records</span></div>
+          <p class="sample-guide">Choose a scenario to see its evidence, owner and next step.</p>
           <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
         <aside class="record-drawer" id="recordDrawer" aria-live="polite">
-          <small id="drawerLabel">Exception Desk</small>
-          <h3 id="drawerTitle">Load BM-2841 exception</h3>
-          <p id="drawerBody">Late document uploaded by carrier and assigned before billing handoff.</p>
-          <dl><div><dt>Owner</dt><dd id="drawerOwner">Dispatch Lead</dd></div><div><dt>Receipt</dt><dd id="drawerReceipt">load_receipt.exception</dd></div><div><dt>Next</dt><dd id="drawerNext">Confirm POD and release billing packet</dd></div></dl>
+          <small id="drawerLabel">Illustrative · Blocked</small>
+          <h3 id="drawerTitle">Delivered load: blocked</h3>
+          <p id="drawerBody">Signed POD is missing.</p>
+          <dl><div><dt>Owner</dt><dd id="drawerOwner">Dispatch Lead</dd></div><div><dt>Evidence</dt><dd id="drawerReceipt">Delivery note; signed POD missing</dd></div><div><dt>Next step</dt><dd id="drawerNext">Ask carrier for signed POD</dd></div></dl>
         </aside>
       </article>
     </div>
   </section>
   <section class="section deep-band">
     <div class="container">
-      <div class="section-head"><div><div class="eyebrow">How it works</div><h2>From dispatched load to billing.</h2></div><p>Dispatch tracks the load; finance gets the evidence needed for billing and settlement.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Proposed pilot scope</div><h2>What a pilot would test.</h2></div><p>Start with one recurring handoff, not a systems migration. Agree on scope and success criteria before sharing records or connecting anything.</p></div>
       <div class="flow-grid">
-        <article class="flow-card"><small>01</small><h3>Create the load</h3><p>Lane, carrier, asset, customer promise, and margin expectation start as one operating record.</p></article>
-        <article class="flow-card"><small>02</small><h3>Attach delivery proof</h3><p>POD, accessorials, late docs, detention notes, and carrier messages stay on the load, rather than in an email thread.</p></article>
-        <article class="flow-card"><small>03</small><h3>Assign an exception</h3><p>Missed checkpoints, disputed charges, and risk flags move to a named person before billing stalls.</p></article>
-        <article class="flow-card"><small>04</small><h3>Hand off for billing</h3><p>The settlement packet carries the route, proof, margin movement, and exception history into finance.</p></article>
+        <article class="flow-card"><small>01</small><h3>Pick one handoff</h3><p>Use an anonymized delivered load example. Identify what starts it and which team needs it next.</p></article>
+        <article class="flow-card"><small>02</small><h3>Define “ready”</h3><p>List the required evidence, who decides and what would block the handoff.</p></article>
+        <article class="flow-card"><small>03</small><h3>Walk both paths</h3><p>Compare one blocked case against one ready case. Each should tell the next owner what to do without a follow-up email.</p></article>
+        <article class="flow-card"><small>04</small><h3>Agree how to measure it</h3><p>Track missing-evidence cases, follow-up messages, and time from handoff to decision. No improvement is assumed.</p></article>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="container">
-      <div class="section-head"><div><div class="eyebrow">What this workflow covers</div><h2>Resolve billing blockers before invoicing.</h2></div><p>Keep late documents, disputed charges, and delivery status visible to the people who can resolve them.</p></div>
-      <div class="module-grid">
-        <article class="module-card"><small>Exception Desk</small><h3>What will block billing?</h3><p>Late documents, missed checkpoints, disputed accessorials, and ownerless load issues surface early.</p></article>
-        <article class="module-card"><small>Carrier Receipt</small><h3>What confirms delivery?</h3><p>POD, notes, documents, timestamps, and carrier commitments stay tied to the load record.</p></article>
-        <article class="module-card"><small>Settlement Packet</small><h3>What can finance trust?</h3><p>Delivery state, margin changes, approvals, and evidence arrive ready for invoice and payout review.</p></article>
-      </div>
-      <div class="action-row"><a class="bm-button" href="/intake?product=logistics">Request access</a><a class="bm-text-link" href="/capital-operations">Explore Capital Operations</a></div>
+      <div class="section-head"><div><div class="eyebrow">Before you commit</div><h2>Take the sample with you.</h2></div><p>These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.</p></div>
+      <div class="action-row"><a class="bm-button" href="/examples/logistics-handoff.txt" download>Download sample handoff</a><a class="bm-text-link" href="/pricing?product=logistics">See an indicative estimate</a></div>
     </div>
   </section>
 </main>
-<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-enquiry">
+<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-evidence">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Request access</a></nav>
-  <span>Bains Fund Management LLC · Private beta 2026</span>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet" aria-current="page">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake?product=logistics">Build a pilot brief</a></nav>
+  <span>Bains Fund Management LLC · Early access</span>
 </footer>
-<script src="/app.js?v=network-2026-12-enquiry"></script>
+<script src="/app.js?v=network-2026-12-evidence"></script>
 </body>
 </html>

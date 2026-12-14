@@ -36,7 +36,7 @@ const { chromium } = require(process.env.BUN_PLAYWRIGHT || 'playwright');
       const range = async (id, value) => {
         const slider = p.locator('#'+id);
         await slider.press('Home');
-        for(let i=1;i<value;i++) await slider.press('ArrowRight');
+        for(let i=id==="priceVolume"?0:1;i<value;i++) await slider.press('ArrowRight');
       };
       for (const [count, volume, price, tier, product] of [
         [3,60,'$1,999','Network','logistics'],
@@ -49,7 +49,7 @@ const { chromium } = require(process.env.BUN_PLAYWRIGHT || 'playwright');
         await range('priceVerticals',count);
         await range('priceVolume',volume);
         assert.equal(await p.locator('#tierPrice').innerText(),price);
-        await p.getByRole('link',{name:'Build this network'}).click();
+        await p.locator('#pricingIntakeLink').click();
         const url = new URL(p.url());
         assert.equal(url.pathname,'/intake');
         assert.equal(url.searchParams.get('families'),String(count));
@@ -57,7 +57,7 @@ const { chromium } = require(process.env.BUN_PLAYWRIGHT || 'playwright');
         assert.equal(await p.locator('#intakePersona').inputValue(),product);
         assert.equal(await p.locator('#volumeRange').inputValue(),String(volume));
         assert.deepEqual(await families(),count===3?['capital','logistics','specialist']:[product]);
-        assert.equal(await p.locator('#briefTier').textContent(),tier+' fit');
+        assert.equal(await p.locator('#briefTier').textContent(),tier+' estimate');
         assert.match(await p.locator('#briefList').innerText(),new RegExp(price.replace('$','\\$')));
         assert.equal(await p.locator('#intakeFamilyHint').isVisible(),count===2);
         assert.equal(await p.locator('#prepareBrief').isEnabled(),count!==2);
@@ -66,21 +66,21 @@ const { chromium } = require(process.env.BUN_PLAYWRIGHT || 'playwright');
           assert.equal((await families()).length,2);
           assert.equal(await p.locator('#intakeFamilyHint').isVisible(),false);
           assert.equal(await p.locator('#prepareBrief').isEnabled(),true);
-          assert.equal(await p.locator('#briefTier').textContent(),tier+' fit');
+          assert.equal(await p.locator('#briefTier').textContent(),tier+' estimate');
         }
         if(count===3 && process.env.BUN_SCREEN_DIR) await p.screenshot({path:path.join(process.env.BUN_SCREEN_DIR,'bunmanage-'+viewport.width+'.png'),fullPage:true});
       }
       for (const route of ['/intake','/intake?families=0&volume=101&product=toString','/intake?families=3.0&volume=-1&product=control']) {
         await go(route);
         assert.deepEqual(await families(),['capital']);
-        assert.equal(await p.locator('#volumeRange').inputValue(),'8');
-        assert.equal(await p.locator('#briefTier').textContent(),'Growth fit');
+        assert.equal(await p.locator('#volumeRange').inputValue(),'0');
+        assert.equal(await p.locator('#briefTier').textContent(),'Starter estimate');
         assert.equal(await p.locator('#prepareBrief').isEnabled(),true);
       }
       for (const [route, product] of [['/capital-operations','capital'],['/logistics-fleet','logistics'],['/specialist-work','specialist']]) {
         await go(route);
         await p.locator('a[href="/pricing?product='+product+'"]').first().click();
-        await p.getByRole('link',{name:'Build this network'}).click();
+        await p.locator('#pricingIntakeLink').click();
         assert.equal(await p.locator('#intakePersona').inputValue(),product);
       }
       await go('/');

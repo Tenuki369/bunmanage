@@ -4,46 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Build a BunManage Brief - Intake</title>
-<meta name="description" content="Build a BunManage access brief by proof room, routed volume, and current operating system of record.">
+<meta name="description" content="Build a BunManage pilot brief without signing up. Review or copy it before choosing whether to email it.">
 <meta name="theme-color" content="#080a0d">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="Build a BunManage Brief - Intake">
-<meta property="og:description" content="Choose the proof room where BunManage should start.">
+<meta property="og:description" content="Build a BunManage pilot brief without signing up. Review or copy it before choosing whether to email it.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.bunmanage.com/intake">
 <meta property="og:image" content="https://www.bunmanage.com/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.bunmanage.com/intake">
 <link rel="icon" href="/assets/bun-ligature.png">
-<link rel="stylesheet" href="/styles.css?v=network-2026-12-enquiry">
+<link rel="stylesheet" href="/styles.css?v=network-2026-12-evidence">
 </head>
 <body class="brand-home brand-page access-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="bm-header public-header" data-site-shell="network-2026-12-enquiry">
+<header class="bm-header public-header" data-site-shell="network-2026-12-evidence">
   <a class="bm-brand" href="/"><img src="/assets/bun-ligature.webp" alt="BUN" width="104" height="42"><span class="bm-brand-word">MANAGE</span></a>
   <nav class="bm-nav public-nav" aria-label="Primary navigation">
     <details class="product-menu">
       <summary>Products</summary>
       <div class="product-menu-panel"><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a></div>
     </details>
-    <a href="/#platform">Platform</a>
-    <a href="/pricing">Pricing</a>
+    <a href="/#platform">Examples</a>
+    <a href="/pricing" data-intake-pricing>Pricing</a>
     <a href="/#about">Company</a>
   </nav>
   <div class="bm-header-actions">
-    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake" aria-current="page">Request access</a></nav></details>
-    <a href="/pricing" class="bm-button bm-button-small header-primary">See pricing</a>
+    <details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing" data-intake-pricing>Pricing</a><a href="/intake" aria-current="page">Build a pilot brief</a></nav></details>
+    <a href="/pricing" data-intake-pricing class="bm-button bm-button-small header-primary">See pricing</a>
   </div>
 </header>
 <main id="main" tabindex="-1">
   <section class="section access-hero">
     <div class="container intake-layout">
       <div>
-        <p class="bm-kicker">Private beta / Request access</p>
-        <h1>Build your access brief.</h1>
-        <p class="lede">Choose the workflows you want to connect and see an estimated plan. Then review your access request and choose how to send it.</p>
+        <p class="bm-kicker">Early access / Pilot brief</p>
+        <h1>Build your pilot brief.</h1>
+        <p class="lede">Outline one handoff to discuss. Preview and copy the brief without an email address. If you choose to contact us, the email option opens a draft you must send yourself.</p>
         <div class="metric-row">
-          <div class="metric"><b>4</b><span>Questions before contact details</span></div>
+          <div class="metric"><b>4</b><span>Inputs to preview your brief</span></div>
           <div class="metric"><b>Live</b><span>Product, volume, and plan estimate</span></div>
           <div class="metric"><b>Brief</b><span>Review your details before sending</span></div>
         </div>
@@ -69,9 +69,9 @@
             </div>
           </fieldset>
           <div class="question">
-            <label for="volumeRange">3. Monthly routed volume</label>
-            <input id="volumeRange" type="range" min="1" max="100" value="8" aria-describedby="volumeValue">
-            <div class="range-labels"><span>$1M</span><span id="volumeValue">$8M</span><span>$100M+</span></div>
+            <label for="volumeRange">3. Monthly value of work in scope</label>
+            <input id="volumeRange" type="range" min="0" max="100" value="0" aria-describedby="volumeValue">
+            <div class="range-labels"><span>Under $1M</span><span id="volumeValue">Under $1M</span><span>$100M+</span></div>
           </div>
           <div class="question">
             <label for="currentStack">4. Current system of record</label>
@@ -83,18 +83,18 @@
             </select>
           </div>
           <div class="question">
-            <label for="email">Work email (required)</label>
-            <input id="email" type="email" placeholder="name@company.com" autocomplete="email" required maxlength="254">
+            <label for="email">Reply email (optional for preview)</label>
+            <input id="email" type="email" placeholder="name@company.com" autocomplete="email" maxlength="254">
           </div>
         <noscript><p>This form needs JavaScript. You can also email <a href="mailto:hello@bunmanage.com">hello@bunmanage.com</a>.</p></noscript></form>
         <article class="result-card access-result">
-          <div class="result-top"><h3 id="briefTitle">Capital Ledger Pilot</h3><small id="briefTier">Growth fit</small></div>
+          <div class="result-top"><h3 id="briefTitle">Capital Operations Pilot Brief</h3><small id="briefTier">Starter estimate</small></div>
           <ul class="brief-list" id="briefList"></ul>
-          <button class="bm-button full" type="submit" id="prepareBrief" disabled form="intakeForm">Prepare access brief</button>
-          <p class="note" id="briefStatus" tabindex="-1" role="status">Review your request before sending it.</p>
+          <button class="bm-button full" type="submit" id="prepareBrief" disabled form="intakeForm">Preview my brief</button>
+          <p class="note" id="briefStatus" tabindex="-1" role="status">Build and copy your brief without entering an email. Nothing is sent automatically.</p>
           <div id="briefDraft" class="brief-draft" hidden>
           <p id="draftInstructions">Nothing has been sent. Open a draft in your email app, or copy it into webmail for <strong>hello@bunmanage.com</strong>.</p>
-          <p class="note">We use your work email and selections to respond to this request. Don’t include account numbers or customer records.</p>
+          <p class="note">If you send this, we use the details to respond. Do not include account numbers, credentials, or customer records.</p>
           <button class="bm-button" type="button" id="sendEnquiry" hidden>Send enquiry</button>
           <div id="enquiryChallenge" aria-label="Spam protection"></div>
           <div hidden aria-hidden="true"><label for="enquiryWebsite">Leave blank</label><input id="enquiryWebsite" type="text" tabindex="-1" autocomplete="off"></div>
@@ -106,11 +106,11 @@
     </div>
   </section>
 </main>
-<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-enquiry">
+<footer class="bm-footer public-footer" id="company" data-site-shell="network-2026-12-evidence">
   <div><span class="footer-brand">BUNMANAGE</span><span>Business Utility Network Management</span></div>
-  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake" aria-current="page">Request access</a></nav>
-  <span>Bains Fund Management LLC · Private beta 2026</span>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing" data-intake-pricing>Pricing</a><a href="/intake" aria-current="page">Build a pilot brief</a></nav>
+  <span>Bains Fund Management LLC · Early access</span>
 </footer>
-<script src="/app.js?v=network-2026-12-enquiry"></script>
+<script src="/app.js?v=network-2026-12-evidence"></script>
 </body>
 </html>
