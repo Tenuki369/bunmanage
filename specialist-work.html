@@ -38,17 +38,17 @@
 <main id="main" tabindex="-1">
   <section class="section product-hero">
     <div class="container hero-grid">
-      <div>
+      <section id="cost-of-missing-proof" aria-label="Cost of missing proof">
         <p class="bm-kicker">03 / Specialist Work</p>
         <h1>Know which milestones are ready for payment review.</h1>
-        <p class="lede">Start where “done” means different things to the client and delivery team. Model how the acceptance decision reaches finance.</p>
+        <p class="lede">When the client hasn’t accepted a milestone, finance has to ask what was delivered and who can sign off.</p>
         <div class="product-kicker"><span>Client milestone</span><span>Acceptance criteria</span><span>Payment review</span></div>
         <div class="hero-actions"><a class="bm-button" href="/intake?product=specialist">Build a pilot brief</a><a class="bm-text-link" href="/specialist-work#sample">Try the sample</a></div>
-      </div>
-      <article id="sample" class="workspace-shell evidence-workspace" aria-label="Specialist work workspace preview">
+      </section>
+      <section id="sample" data-bm-sample-room="specialist" class="workspace-shell evidence-workspace" aria-label="Specialist work workspace preview">
 
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Specialist mode</span><span class="demo-tag">Interactive sample · Fictional records</span></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Specialist mode</span><span class="demo-tag">Make Room / Acceptance Desk · Fictional sample</span></div>
           <p class="sample-guide">Choose a scenario to see its evidence, owner and next step.</p>
           <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
@@ -58,21 +58,25 @@
           <p id="drawerBody">Client sign-off is missing.</p>
           <dl><div><dt>Owner</dt><dd id="drawerOwner">Client Sponsor</dd></div><div><dt>Evidence</dt><dd id="drawerReceipt">Deliverable and acceptance criteria listed</dd></div><div><dt>Next step</dt><dd id="drawerNext">Ask client to accept or request a revision</dd></div></dl>
         </aside>
-      </article>
+      </section>
     </div>
   </section>
-  <section class="section deep-band">
+  <section id="sample-review-checks" class="section deep-band">
     <div class="container">
-      <div class="section-head"><div><div class="eyebrow">Proposed pilot scope</div><h2>What a pilot would test.</h2></div><p>Start with one recurring handoff, not a systems migration. Agree on scope and success criteria before sharing records or connecting anything.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Illustrative checks</div><h2>What would the reviewer look for?</h2></div><p>These are questions for a human reviewer, not automated policy enforcement.</p></div>
       <div class="flow-grid">
-        <article class="flow-card"><small>01</small><h3>Pick one handoff</h3><p>Use an anonymized client milestone example. Identify what starts it and which team needs it next.</p></article>
-        <article class="flow-card"><small>02</small><h3>Define “ready”</h3><p>List the required evidence, who decides and what would block the handoff.</p></article>
-        <article class="flow-card"><small>03</small><h3>Walk both paths</h3><p>Compare one blocked case against one ready case. Each should tell the next owner what to do without a follow-up email.</p></article>
-        <article class="flow-card"><small>04</small><h3>Agree how to measure it</h3><p>Track missing-evidence cases, follow-up messages, and time from handoff to decision. No improvement is assumed.</p></article>
+        <article class="flow-card"><small>01</small><p>Scope: is the agreed milestone and its acceptance criteria referenced?</p></article>
+        <article class="flow-card"><small>02</small><p>Sign-off: is the client’s decision recorded in the source system?</p></article>
+        <article class="flow-card"><small>03</small><p>Revision: do open changes have an owner and next step?</p></article>
       </div>
     </div>
   </section>
-  <section class="section">
+  <section id="system-boundary" class="section">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">System boundary</div><h2>Keep your existing systems of record.</h2></div><p>Contracts, client acceptance and payments stay in your existing systems. In a pilot, map what finance needs to begin payment review.</p></div>
+    </div>
+  </section>
+  <section id="sample-packet" class="section">
     <div class="container">
       <div class="section-head"><div><div class="eyebrow">Before you commit</div><h2>Take the sample with you.</h2></div><p>These examples are fictional. The public demo does not connect to your systems, verify documents, execute payments, hold funds, or provide audit or compliance certification.</p></div>
       <div class="action-row"><a class="bm-button" href="/examples/specialist-handoff.txt" download>Download sample handoff</a><a class="bm-text-link" href="/pricing?product=specialist">See an indicative estimate</a></div>
