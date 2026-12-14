@@ -19,28 +19,28 @@
 <body data-product="capital">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-nav">
-  <a class="brand" href="/" aria-label="BunManage home"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Audit-grade ledger</span></span></a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Business Utility Network</span></span></a>
   <nav class="nav-links" aria-label="Primary">
-    <a href="/">Proof Layer</a><a class="active" href="/capital-operations">Capital</a><a href="/logistics-fleet">Logistics</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
+    <a href="/">Proof Layer</a><a class="active" href="/capital-operations" aria-current="page">Capital</a><a href="/logistics-fleet">Logistics</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
   </nav>
-  <div class="nav-cta"><span class="status">Money Room</span><a class="btn primary" href="/intake?product=capital">Build brief</a></div>
+  <div class="nav-cta"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations" aria-current="page">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake">Request access</a></nav></details><span class="status">Money Room</span><a class="btn primary" href="/intake?product=capital">Build brief</a></div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="section hero product-hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Money Room</div>
-        <h1>The room for money that cannot drift.</h1>
+        <div class="eyebrow">Capital Operations</div>
+        <h1>Approvals, payments, and reconciliation in one record.</h1>
         <p class="lede">Capital work breaks in the middle: a payout is approved in one place, matched in another, explained later in a spreadsheet. BunManage keeps the request, policy check, bank reference, match state, and close evidence in one receipt chain.</p>
         <div class="product-kicker"><span>Approval routing</span><span>Reconciliation</span><span>Audit exports</span><span>Settlement records</span></div>
         <div class="hero-actions"><a class="btn primary" href="/intake?product=capital">Build capital brief</a><a class="btn dark" href="/pricing?product=capital">Model pricing</a></div>
       </div>
       <article class="workspace-shell" aria-label="Capital operations workspace preview">
-        <div class="workspace-rail"><button class="rail-btn active" type="button" aria-label="Ledger rail"><span class="rail-icon">$</span><span>Ledger</span></button><button class="rail-btn" type="button" aria-label="Payment rail"><span class="rail-icon">+</span><span>Pay</span></button><button class="rail-btn" type="button" aria-label="Match rail"><span class="rail-icon">=</span><span>Match</span></button><button class="rail-btn" type="button" aria-label="Audit rail"><span class="rail-icon">!</span><span>Audit</span></button></div>
+        <div class="workspace-rail" aria-hidden="true"><span class="rail-btn active"><span class="rail-icon">$</span><span>Ledger</span></span><span class="rail-btn"><span class="rail-icon">+</span><span>Pay</span></span><span class="rail-btn"><span class="rail-icon">=</span><span>Match</span></span><span class="rail-btn"><span class="rail-icon">!</span><span>Audit</span></span></div>
         <div class="workspace-main">
-          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Capital mode</span><span class="cmd">Approval rail + ledger proof</span></div>
+          <div class="workspace-bar"><span class="mode-chip" id="modeChip">Capital mode</span><span class="demo-tag">Interactive demo · Sample data</span></div>
           <div class="subheader"><div><b id="workspaceMetricOne">42</b><span id="workspaceMetricOneLabel">Open approvals</span></div><div><b id="workspaceMetricTwo">$1.8M</b><span id="workspaceMetricTwoLabel">Pending settlement</span></div><div><b id="workspaceMetricThree">0</b><span id="workspaceMetricThreeLabel">Unmatched exports</span></div></div>
-          <div class="records" id="records"></div>
+          <div class="records" id="records" role="group" aria-label="Select a sample record to update its details"></div>
         </div>
         <aside class="record-drawer" id="recordDrawer" aria-live="polite">
           <small id="drawerLabel">Approval Desk</small>
@@ -70,7 +70,7 @@
         <article class="module-card"><small>Match Drawer</small><h3>What did it settle against?</h3><p>Bank movement, invoice line, entity, counterparty, and operating event stay stitched together.</p></article>
         <article class="module-card"><small>Close Packet</small><h3>What survives audit?</h3><p>Every decision, attachment, exception, and export state can be replayed without archaeology.</p></article>
       </div>
-      <div class="action-row"><a class="btn primary" href="/intake?product=capital">Build capital brief</a><a class="btn dark" href="/logistics-fleet">See Move Room</a></div>
+      <div class="action-row"><a class="btn primary" href="/intake?product=capital">Build capital brief</a><a class="btn dark" href="/logistics-fleet">Explore Logistics &amp; Fleet</a></div>
     </div>
   </section>
 </main>

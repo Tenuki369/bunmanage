@@ -423,3 +423,41 @@ h3{font-size:22px;line-height:1.12;font-weight:900}
   .tier-table{margin-top:48px}.tier-table-head{display:none}.tier-table-row{grid-template-columns:1fr 1fr;gap:16px;padding:24px 0}.tier-table-row>div:nth-child(n+3){grid-column:1/-1}.tier-table-row.featured::before{left:-10px}
   .include-list>div{grid-template-columns:40px 1fr}.include-list p{grid-column:2}.pricing-final-cta{padding-left:16px;padding-right:16px}.pricing-final-cta .bm-button{width:100%}
 }
+
+/* Shared customer navigation, accessible demo controls, and draft fallback. */
+:root{--faint:#82909e}
+.brand-home{--bm-faint:#96918a}
+.product-path>span{color:#8a3f22}
+.customer-menu{display:none;position:relative;color:var(--ink);font-family:var(--sans);font-size:14px}
+.customer-menu summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line-strong);cursor:pointer;list-style:none;font-weight:700}
+.customer-menu summary::-webkit-details-marker{display:none}
+.customer-menu summary::after{content:"";border:solid currentColor;border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);margin-top:-4px}
+.customer-menu[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.customer-menu nav{position:absolute;z-index:75;right:0;top:calc(100% + 8px);width:min(230px,calc(100vw - 32px));padding:6px;background:#111820;border:1px solid #82909e;box-shadow:var(--shadow)}
+.customer-menu nav a{display:flex;align-items:center;min-height:44px;padding:8px 12px}
+.customer-menu nav a:hover,.customer-menu nav [aria-current="page"]{background:#263242}
+.customer-menu summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:1100px){.bm-header .customer-menu{display:block}.bm-header-actions{gap:8px}}
+@media(max-width:999px){.site-nav .customer-menu{display:block}.nav-cta{gap:8px}}
+@media(max-width:360px){.bm-header .bm-button-small,.site-nav .nav-cta>.btn{display:none}}
+#main,#intake,#products,#platform,#company{scroll-margin-top:88px}
+.brand-home [hidden],[hidden]{display:none!important}
+.demo-tag{color:var(--muted);font-size:11px;line-height:1.3;text-align:right}
+.record{grid-template-columns:minmax(0,1fr) max-content max-content}
+.record-drawer{display:block;min-width:0;overflow-wrap:anywhere}
+@media(min-width:1180px){.workspace-shell{grid-template-columns:62px minmax(0,1fr) minmax(132px,28%)}.record{gap:7px;padding-inline:10px}.status-badge{padding-inline:5px}}
+@media(max-width:1179px){.record-drawer{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:760px){.record{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.record>div{grid-column:1/-1}.workspace-rail{display:none}.workspace-shell{grid-template-columns:minmax(0,1fr)}}
+.brief-draft{margin-top:16px;min-width:0;display:grid;gap:12px;overflow-wrap:anywhere;font-size:14px}
+.brief-draft textarea{min-height:120px;width:100%;padding:10px;color:inherit;background:#151b22;border:1px solid #82909e;resize:vertical}
+.brief-actions{display:flex;flex-wrap:wrap;gap:8px}
+.brief-actions>*{flex:1 1 140px}
+.text-action{background:none;border:0;color:var(--teal);text-decoration:underline;padding:4px 0;font:inherit;cursor:pointer}
+#prepareBrief:disabled,[aria-disabled="true"].calculator-cta{opacity:.68;cursor:not-allowed}
+input[name="subsystem"]:disabled{opacity:.8}
+.price-unlocks span:not(.active){color:#9a958d}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.brand-home .tier-table-head,.brand-home .tier-table-row small{color:#69625b}
+.product-hero h1,.intake-layout h1{font-size:clamp(2.55rem,5.3vw,4.6rem);line-height:1.01}
+@media(max-width:440px){.site-nav{align-items:center;gap:10px}.site-nav .brand-line{display:none}.site-nav .nav-cta{flex-direction:row}}
+@media(max-width:760px){.subheader{grid-template-columns:repeat(3,minmax(0,1fr))}.subheader div{padding:10px;border-right:1px solid var(--line);border-bottom:0}.subheader b{font-size:15px}.subheader span{font-size:10px;overflow-wrap:anywhere}}

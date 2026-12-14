@@ -19,19 +19,19 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-nav">
-  <a class="brand" href="/" aria-label="BunManage home"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Audit-grade ledger</span></span></a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"><span></span></span><span class="brand-copy"><span class="brand-name">BunManage</span><span class="brand-line">Business Utility Network</span></span></a>
   <nav class="nav-links" aria-label="Primary">
     <a href="/">Proof Layer</a><a href="/capital-operations">Capital</a><a href="/logistics-fleet">Logistics</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a>
   </nav>
-  <div class="nav-cta"><span class="status">3-minute intake</span><a class="btn primary" href="/pricing">Pricing</a></div>
+  <div class="nav-cta"><details class="customer-menu"><summary>Menu</summary><nav aria-label="Mobile primary"><a href="/">Home</a><a href="/capital-operations">Capital Operations</a><a href="/logistics-fleet">Logistics &amp; Fleet</a><a href="/specialist-work">Specialist Work</a><a href="/pricing">Pricing</a><a href="/intake" aria-current="page">Request access</a></nav></details><span class="status">3-minute intake</span><a class="btn primary" href="/pricing">Pricing</a></div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="section hero">
     <div class="container intake-layout">
       <div>
         <div class="eyebrow">Public intake engine</div>
-        <h1>Tell us where the middle is breaking.</h1>
-        <p class="lede">The brief starts with the room that hurts most: money waiting for proof, freight waiting for clean handoff, or specialist work waiting for accepted evidence. BunManage then sizes the proof layer around that reality.</p>
+        <h1>Build your access brief.</h1>
+        <p class="lede">Choose the workflows you want to connect and see an estimated plan. Then prepare an email you can send to request early access.</p>
         <div class="metric-row">
           <div class="metric"><b>4</b><span>Questions before contact details</span></div>
           <div class="metric"><b>Live</b><span>Room, volume, and tier recommendation</span></div>
@@ -39,9 +39,9 @@
         </div>
       </div>
       <div>
-        <div class="wizard">
+        <form class="wizard" id="intakeForm">
           <div class="question">
-            <label for="intakePersona">1. First proof room</label>
+            <label for="intakePersona">1. Starting product</label>
             <select id="intakePersona">
               <option value="capital">Capital Operations</option>
               <option value="logistics">Logistics &amp; Fleet</option>
@@ -49,8 +49,9 @@
             </select>
           </div>
           <fieldset class="question">
-            <legend>2. Rooms that must share receipts</legend>
-            <p class="note" id="intakeFamilyHint" aria-live="polite" hidden>Your estimate includes two product families. Select one more before preparing the brief.</p>
+            <legend>2. Products to include</legend>
+            <p class="note" id="intakeFamilyHint" aria-live="polite" hidden>Your estimate includes two product families. Select one more or <button type="button" id="useOneFamily" class="text-action">continue with one</button>.</p>
+            <p class="note">Your starting product is always included.</p>
             <div class="choice-row">
               <label class="choice"><input type="checkbox" name="subsystem" value="capital" checked> Capital</label>
               <label class="choice"><input type="checkbox" name="subsystem" value="logistics"> Logistics</label>
@@ -72,15 +73,20 @@
             </select>
           </div>
           <div class="question">
-            <label for="email">Claim configuration</label>
-            <input id="email" type="email" placeholder="name@company.com">
+            <label for="email">Work email (required)</label>
+            <input id="email" type="email" placeholder="name@company.com" autocomplete="email" required maxlength="254">
           </div>
-        </div>
+        <noscript><p>This form needs JavaScript. You can also email <a href="mailto:hello@bunmanage.com">hello@bunmanage.com</a>.</p></noscript></form>
         <article class="result-card" style="margin-top:18px">
           <div class="result-top"><h3 id="briefTitle">Capital Ledger Pilot</h3><small id="briefTier">Growth fit</small></div>
           <ul class="brief-list" id="briefList"></ul>
-          <button class="btn primary full" type="button" id="prepareBrief">Prepare access brief</button>
-          <p class="note" id="briefStatus" aria-live="polite">Your configuration updates live as you answer the intake.</p>
+          <button class="btn primary full" type="submit" id="prepareBrief" disabled form="intakeForm">Prepare access brief</button>
+          <p class="note" id="briefStatus" role="status">Prepares an email for you to send. Nothing is submitted here.</p>
+          <div id="briefDraft" class="brief-draft" hidden>
+          <p>Nothing has been sent. Open a draft in your email app, or copy the brief into webmail and send it to <strong>hello@bunmanage.com</strong>.</p>
+          <div class="brief-actions"><a class="btn primary" id="openBriefEmail">Open email draft</a><button class="btn dark" type="button" id="copyBrief">Copy brief</button></div>
+          <label for="briefText">Email body</label><textarea id="briefText" rows="8" readonly></textarea>
+        </div>
         </article>
       </div>
     </div>
