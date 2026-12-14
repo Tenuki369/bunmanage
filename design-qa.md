@@ -36,7 +36,7 @@ Switching the hero from Capital Operations to Logistics & Fleet updated the prim
 ## Remaining P3 polish
 
 - A future custom webfont could bring the display letterforms even closer to the generated mock, but the current system stack avoids a render-blocking font dependency.
-- Product detail pages still use the prior visual system; they remain functional and are intentionally preserved for a subsequent coordinated migration.
+- Historical note: the first migration applied only to the homepage and pricing. The current release uses a shared public shell and BunManage brand on all three product pages and access intake; see the public version regression tests.
 
 ## Final result
 

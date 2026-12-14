@@ -178,7 +178,9 @@ function syncPricing(verticals,volume){
     const params=new URLSearchParams({families:String(verticals),volume:String(volume)});
     const product=intakeProduct(get('intakePersona')?.value || origin.get('product'));
     if(product)params.set('product',product);
-    handoff.href='/intake?'+params.toString();
+    const intakeUrl='/intake?'+params.toString();
+    handoff.href=intakeUrl;
+    document.querySelectorAll('[data-estimate-link]').forEach(link=>{link.href=intakeUrl});
     handoff.removeAttribute('aria-disabled');
     const fullPricing=get('fullPricingLink');
     if(fullPricing)fullPricing.href='/pricing?'+params.toString();
@@ -328,11 +330,12 @@ function init(){
   get('copyBrief')?.addEventListener('click',copyBrief);
   get('email')?.addEventListener('input',clearDraft);
   get('useOneFamily')?.addEventListener('click',()=>{pendingFamilyCount=0;updateIntake();get('prepareBrief')?.focus()});
-  const menu=document.querySelector('.customer-menu');
-  if(menu){
-    menu.addEventListener('keydown',event=>{if(event.key==='Escape' && menu.open){event.preventDefault();menu.open=false;menu.querySelector('summary').focus()}});
-    document.addEventListener('click',event=>{if(menu.open && !menu.contains(event.target))menu.open=false});
-  }
+  document.querySelectorAll('.customer-menu,.product-menu').forEach(menu=>{
+    const close=()=>{menu.open=false};
+    menu.addEventListener('keydown',event=>{if(event.key==='Escape' && menu.open){event.preventDefault();close();menu.querySelector('summary').focus()}});
+    menu.addEventListener('click',event=>{if(event.target.closest('a'))close()});
+    document.addEventListener('click',event=>{if(menu.open && !menu.contains(event.target))close()});
+  });
   initPricingFromQuery();
   initIntakeFromQuery();
   const startingProduct=document.body.dataset.product || 'capital';

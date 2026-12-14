@@ -10,6 +10,8 @@ const root = path.resolve(__dirname,'..');
 const from = name => require(process.env.BUN_DEPS ? path.join(process.env.BUN_DEPS,name) : name);
 const { chromium } = from('playwright');
 const { routes } = require('../vercel.json');
+const {execFileSync}=require('node:child_process');
+execFileSync(process.execPath,[path.join(root,'scripts/sync-public-shell.cjs'),'--check']);
 const productPaths = [['/capital-operations','capital'], ['/logistics-fleet','logistics'], ['/specialist-work','specialist']];
 const pages = ['/', ...productPaths.map(p=>p[0]), '/pricing', '/intake'];
 const widths = (process.env.BUN_WIDTHS || '320,390,768,1024,1101,1440').split(',').map(Number);
@@ -41,6 +43,17 @@ const server = http.createServer(async (req,res)=>{
     p.on('response',r=>{if(r.status()>=400 && r.request().resourceType()!=='document' && new URL(r.url()).hostname===new URL(base).hostname)errors.push(r.status()+' '+r.url())});
     const go = async route=>{const response=await p.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,route);await p.locator('h1').waitFor()};
     const click = async loc=>{await loc.click();await p.waitForLoadState('domcontentloaded');};
+    const assertShell=async route=>{
+      assert.equal(await p.locator('header.public-header').getAttribute('data-site-shell'),'network-2026-12',route);
+      assert.equal(await p.locator('footer.public-footer').getAttribute('data-site-shell'),'network-2026-12',route);
+      assert.equal(await p.locator('.site-nav,.nav-links,.brand-line').count(),0,route+' legacy chrome');
+      assert.equal(await p.locator('body.brand-home').count(),1,route+' missing brand');
+      assert.equal(await p.locator('link[rel=stylesheet]').getAttribute('href'),'/styles.css?v=network-2026-12');
+      assert.equal(await p.locator('script[src]').getAttribute('src'),'/app.js?v=network-2026-12');
+      assert.equal(await p.locator('.customer-menu nav [aria-current=page]').count(),1,route);
+      const nav=await p.locator('.customer-menu nav a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname));
+      assert.deepEqual(nav,pages);
+    };
     const slider = async(id,num)=>{await p.locator('#'+id).evaluate((e,value)=>{e.value=String(value);e.dispatchEvent(new Event('input',{bubbles:true}))},num)};
     const select = async id=>p.locator('#'+id).inputValue();
     const products = async()=>p.locator('input[name=subsystem]:checked').evaluateAll(a=>a.map(x=>x.value));
@@ -58,6 +71,7 @@ const server = http.createServer(async (req,res)=>{
       for(const [i,route] of pages.entries()){
         await go(route);
         await overflow(route);
+        await assertShell(route);
         assert.equal(await p.locator('main').count(),1);
         assert.equal(await p.locator('h1').count(),1);
         if (screenshot && [390,1440].includes(width))await p.screenshot({path:path.join(screenshot,width+'-'+i+'.png'),fullPage:true});
@@ -91,9 +105,28 @@ const server = http.createServer(async (req,res)=>{
         await overflow('Open mobile menu');
         await summary.press('Escape');
         assert.equal(await p.locator('.customer-menu').getAttribute('open'),null);
-        await summary.click();
-        await click(p.getByRole('navigation',{name:'Mobile primary'}).getByText('Pricing'));
-        assert.equal(new URL(p.url()).pathname,'/pricing');
+        for(const target of pages.slice(1)){
+          await go('/');
+          await summary.click();
+          if(screenshot && width===390 && target==='/capital-operations')await p.screenshot({path:path.join(screenshot,'390-menu.png')});
+          await click(p.locator('.customer-menu nav a[href="'+target+'"]'));
+          assert.equal(new URL(p.url()).pathname,target);
+          await assertShell(target);
+        }
+      }else{
+        for(const [target] of productPaths){
+          await go('/');
+          await p.locator('.product-menu summary').click();
+          await click(p.locator('.product-menu-panel a[href="'+target+'"]'));
+          assert.equal(new URL(p.url()).pathname,target);
+          await assertShell(target);
+        }
+        await go('/');
+        await click(p.locator('.public-nav a[href="/pricing"]'));
+        await assertShell('/pricing');
+        await go('/');
+        await click(p.locator('.header-primary'));
+        await assertShell('/intake');
       }
       for(const [route,product] of productPaths){
         await go('/');
@@ -108,7 +141,7 @@ const server = http.createServer(async (req,res)=>{
         assert.deepEqual(await products(),[product]);
         await go(route);
         await click(p.locator('main a[href="/pricing?product='+product+'"]'));
-        await p.waitForFunction(product=>document.querySelector('#pricingIntakeLink').href.includes('product='+product),product);
+        await p.waitForFunction(product=>document.querySelector('#pricingIntakeLink')?.href.includes('product='+product),product);
         await click(p.locator('#pricingIntakeLink'));
         assert.equal(await select('intakePersona'),product);
       }
@@ -122,6 +155,8 @@ const server = http.createServer(async (req,res)=>{
       assert.equal(await select('priceVerticals'),'2');
       assert.equal(await p.locator('#tierName').textContent(),'Network');
       assert.equal(await p.locator('#tierPrice').textContent(),'$1,999');
+      const estimateUrl=await p.locator('#pricingIntakeLink').getAttribute('href');
+      assert.deepEqual(await p.locator('[data-estimate-link]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),[estimateUrl,estimateUrl,estimateUrl,estimateUrl]);
       await click(p.locator('#pricingIntakeLink'));
       assert.deepEqual(await products(),['specialist']);
       assert.equal(await select('volumeRange'),'51');
