@@ -1,0 +1,43 @@
+'use strict';
+(() => {
+  const view=document.querySelector('[data-ops-demo]');
+  if(!view)return;
+  const plans=Object.freeze({
+    cash:['Financial planning','Payroll could come up $8,000 short.','Projected cash before payroll: $62,000 on hand + $24,000 in expected receipts. Payroll due: $94,000.','Ask accounts receivable to confirm the arrival date of a $14,000 invoice. If it slips, rerun the forecast before the controller approves a funding plan.','Controller'],
+    invoice:['Invoicing','Three completed jobs haven’t been billed.','The jobs are marked complete and priced at $9,400 total. The billing queue has no draft invoices for them.','Draft an invoice from the work orders for each job. Flag one disputed charge for review before anything is sent.','Billing lead'],
+    payment:['Payments','A supplier charge may be listed twice.','Two $3,250 entries have the same supplier, invoice number, and due date. Only one appears on the purchase order.','Recommend holding the suspected duplicate and draft a note asking accounts payable to compare both source entries. Leave the original in the review queue.','Accounts payable lead'],
+    operations:['Workload planning','Tomorrow’s installation schedule is over capacity.','Five jobs need 36 technician hours. Only 28 hours are staffed, and two jobs have a flexible window.','Draft a plan to move one flexible job to Thursday and reassign another crew for four hours. Have the scheduler confirm availability before notifying customers.','Operations manager'],
+    tracking:['Order tracking','A customer order is likely to miss its promised date.','A critical component is due one day after the customer’s promised ship date. There’s no confirmed alternate source.','Ask procurement to confirm the revised arrival, prepare a customer update, and route it to the account owner for review.','Account owner'],
+    freight:['Freight','A late pickup could delay a load and its invoice.','The scheduled trailer is still on another route. A nearby truck is due back in time, but dispatch hasn’t confirmed it.','Draft a backup truck assignment for dispatch, prepare a revised arrival notice, and flag billing to review any resulting extra charges.','Dispatcher']
+  });
+  const el=s=>view.querySelector(s);
+  const select=el('select'),next=el('[data-ops-next]'),reset=el('[data-ops-reset]');
+  const panel=el('.ops-plan'),status=el('.ops-status');
+  let step=0;
+  function setPlan(key,replace=false){
+    if(!Object.hasOwn(plans,key))key='cash';
+    select.value=key;
+    const [label,title,signal,plan,owner]=plans[key];
+    for(const [id,value] of Object.entries({kicker:label,title,signal,plan,owner}))el('[data-ops-'+id+']').textContent=value;
+    step=0;panel.hidden=true;reset.hidden=true;status.textContent='';
+    next.hidden=false;next.textContent='See recommended plan';
+    if(replace){const url=new URL(location.href);url.searchParams.set('demo',key);history.replaceState(null,'',url);}
+  }
+  el('.ops-select').hidden=false;el('.ops-controls').hidden=false;
+  setPlan(new URLSearchParams(location.search).get('demo'));
+  select.addEventListener('change',()=>setPlan(select.value,true));
+  next.addEventListener('click',()=>{
+    if(step===0){
+      step=1;panel.hidden=false;reset.hidden=false;next.textContent='Approve in simulation';
+      status.textContent='Plan ready for review. Nothing has been sent.';
+    }else{
+      step=2;next.hidden=true;status.textContent='Approved in the simulation only. Nothing was sent or changed.';
+      reset.focus();
+    }
+  });
+  reset.addEventListener('click',()=>{setPlan(select.value);next.focus();});
+  document.querySelector('[data-ops-jump]').addEventListener('click',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();if(location.hash!=='#example')history.pushState(null,'','#example');select.focus();
+  });
+})();

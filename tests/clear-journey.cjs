@@ -5,7 +5,7 @@ const {serve}=require('./preview-server.cjs');
 const req=x=>require(process.env.BUN_DEPS?path.join(process.env.BUN_DEPS,x):x);
 const {chromium}=req('playwright');
 const routes=['/','/logistics-fleet','/capital-operations','/specialist-work','/pricing','/intake','/integrations','/trust','/packet-demo/'];
-const marker='bm-2026-12-clear';
+const marker='bm-2026-12-ops';
 (async()=>{
  const {base,server}=await serve();
  let browser;
@@ -37,8 +37,26 @@ const marker='bm-2026-12-clear';
    await menu.press('Enter');await p.locator('.clear-mobile nav a[href="/#workflows"]').click();
    assert.equal(await p.locator('.clear-mobile nav').isVisible(),false);
   } else {await p.locator('.clear-nav a[href="/#workflows"]').click();}
+  for(const key of ['cash','invoice','payment','operations','tracking','freight']){
+   await p.locator('a[data-demo-link='+key+']').click();
+   assert.equal(await p.locator('#ops-scenario').inputValue(),key);
+   await p.locator('[data-ops-next]').click();
+   assert.ok(await p.locator('.ops-plan').isVisible());
+   assert.match(await p.locator('.ops-status').textContent(),/Nothing has been sent/);
+   await p.locator('[data-ops-next]').click();
+   assert.match(await p.locator('.ops-status').textContent(),/simulation only/);
+   assert.equal(await p.locator('[data-ops-reset]').evaluate(b=>document.activeElement===b),true);
+   await p.locator('[data-ops-reset]').click();
+   assert.equal(await p.locator('.ops-plan').isVisible(),false);
+   await p.goto(base+'/#workflows');
+  }
+  await p.locator('[data-ops-jump]').click();
+  assert.equal(await p.locator('#ops-scenario').evaluate(p=>p===document.activeElement),true);
+  await p.locator('#ops-scenario').selectOption('payment');
+  await p.reload();
+  assert.equal(await p.locator('#ops-scenario').inputValue(),'payment');
   for(const [slug,product,sample] of [['logistics-fleet','logistics','freight'],['capital-operations','capital','invoice'],['specialist-work','specialist','milestone']]){
-   await p.goto(base+'/#workflows');await p.locator('a.clear-card[href="/'+slug+'"]').click();
+   await p.goto(base+'/#workflows');await p.locator('footer a[href="/'+slug+'"]').click();
    const action=p.locator('[data-toggle]');
    await p.locator('[data-sample-jump]').click();
    assert.equal(await action.evaluate(b=>b===document.activeElement),true);

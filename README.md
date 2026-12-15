@@ -1,6 +1,6 @@
 # BunManage
 
-BunManage helps operations and finance teams track missing documents and approvals before billing or payment. This early-access site provides fictional interactive examples, shareable planning drafts and nonbinding estimates. It does not issue invoices, move money, accept document uploads or claim live integrations.
+BunManage is building AI agents that help operations and finance teams spot delays, recommend fixes, and prepare actions. Freight is the first pilot focus. This early-access site provides rule-based simulations with fictional data, shareable planning drafts, and nonbinding estimates. It does not issue invoices, move money, accept document uploads or claim live integrations.
 
 Production: https://www.bunmanage.com
 
