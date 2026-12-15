@@ -5,7 +5,7 @@ const {serve}=require('./preview-server.cjs');
 const req=x=>require(process.env.BUN_DEPS?path.join(process.env.BUN_DEPS,x):x);
 const {chromium}=req('playwright');
 const routes=['/','/logistics-fleet','/capital-operations','/specialist-work','/pricing','/intake','/integrations','/trust','/packet-demo/'];
-const marker='bm-2026-12-network';
+const marker='bm-2026-12-workday';
 (async()=>{
  const {base,server}=await serve();
  let browser;
@@ -39,6 +39,10 @@ const marker='bm-2026-12-network';
   } else {await p.locator('.clear-nav a[href="/#workflows"]').click();}
   assert.equal(await p.getByRole('tab',{name:'Overview'}).getAttribute('aria-selected'),'true');
   assert.match(await p.locator('.bun-ethos').innerText(),/Business Utility Network/);
+  const photo=p.locator('.bun-workday img');
+  await photo.evaluate(img=>img.decode());
+  assert.ok(await photo.evaluate(img=>img.naturalWidth>0 && img.getBoundingClientRect().width>0));
+  assert.match(await photo.getAttribute('alt'),/Illustration/);
   assert.equal(await p.getByRole('tabpanel').count(),1);
   await p.locator('.decision-row[data-stream-open=cash]').click();
   assert.equal(await p.getByRole('tab',{name:'Cash planning'}).getAttribute('aria-selected'),'true');
@@ -133,6 +137,11 @@ const marker='bm-2026-12-network';
   assert.equal(await p.locator('#sendEnquiry').isVisible(),false);
   assert.deepEqual(await (await p.request.get(base+'/api/enquiry')).json(),{available:false});
   assert.equal((await p.request.get(base+'/assets/clear-social.png')).status(),200);
+  for(const width of [640,1120]){
+   const image=await p.request.get(base+'/assets/bun-workday-'+width+'.webp');
+   assert.equal(image.status(),200);assert.equal(image.headers()['content-type'],'image/webp');
+   assert.ok((await image.body()).length<95000,'photo exceeds budget');
+  }
   assert.equal((await p.request.get(base+'/not-a-page')).status(),404);
   assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);assert.deepEqual(failed,[]);
   await context.close();

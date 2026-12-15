@@ -220,3 +220,31 @@ a.clear-card:hover{border-color:#669080;background:#fcfdfb}
 .stream-record#example{scroll-margin-top:4.5rem}
 .decision-evidence{margin:.65rem 0 .85rem;line-height:1.45}
 @media(max-width:680px){.stream-record#example{scroll-margin-top:6.6rem}}
+/* One illustrative workday image. The simulation and its controls stay separate. */
+.studio-welcome{grid-template-areas:"copy photo" "desk photo";grid-template-rows:auto auto;gap:1.35rem clamp(2rem,6vw,6rem);align-content:center}
+.desk-welcome-copy{grid-area:copy}
+.studio-welcome .decision-desk{grid-area:desk;align-self:start}
+.bun-workday{grid-area:photo;margin:0;min-width:0;align-self:center}
+.bun-workday img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:52% 44%;border-radius:12px}
+.bun-workday figcaption{margin:.42rem .15rem 0;color:var(--muted);font-size:.7rem}
+@media(max-width:680px){
+ .studio-welcome{grid-template-areas:"copy" "photo" "desk";gap:1rem}
+ .bun-workday img{aspect-ratio:2.24/1;object-position:50% 28%;border-radius:8px}
+ .bun-workday figcaption{margin:.25rem .1rem 0}
+}
+@media(min-width:681px){
+ .studio-welcome h1{font-size:clamp(2.65rem,5.2vw,5.05rem)}
+ .bun-workday{align-self:start;margin-top:.3rem}
+}
+@media(max-width:680px){.bun-workday img{object-position:50% 17%}}
+/* A human note, not a competing hero: keep the decision desk in its original spot. */
+.studio-welcome{grid-template-areas:"copy desk" "photo desk"}
+.studio-welcome .decision-desk{align-self:center}
+.bun-workday{max-width:24rem}
+.bun-workday img{aspect-ratio:16/9;object-position:50% 18%}
+@media(max-width:680px){
+ .studio-welcome{grid-template-areas:"copy" "desk" "photo";gap:.72rem}
+ .studio-welcome .clear-note{margin-top:.7rem}
+ .bun-workday{max-width:none}
+ .bun-workday img{aspect-ratio:16/9}
+}
