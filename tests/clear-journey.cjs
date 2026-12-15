@@ -5,7 +5,7 @@ const {serve}=require('./preview-server.cjs');
 const req=x=>require(process.env.BUN_DEPS?path.join(process.env.BUN_DEPS,x):x);
 const {chromium}=req('playwright');
 const routes=['/','/logistics-fleet','/capital-operations','/specialist-work','/pricing','/intake','/integrations','/trust','/packet-demo/'];
-const marker='bm-2026-12-studio';
+const marker='bm-2026-12-desk';
 (async()=>{
  const {base,server}=await serve();
  let browser;
@@ -39,7 +39,7 @@ const marker='bm-2026-12-studio';
   } else {await p.locator('.clear-nav a[href="/#workflows"]').click();}
   assert.equal(await p.getByRole('tab',{name:'Overview'}).getAttribute('aria-selected'),'true');
   assert.equal(await p.getByRole('tabpanel').count(),1);
-  await p.getByRole('link',{name:'See the proposed fix'}).click();
+  await p.locator('.decision-row[data-stream-open=cash]').click();
   assert.equal(await p.getByRole('tab',{name:'Cash planning'}).getAttribute('aria-selected'),'true');
   await p.keyboard.press('ArrowRight');
   assert.equal(await p.getByRole('tab',{name:'Invoicing'}).getAttribute('aria-selected'),'true');
@@ -64,6 +64,19 @@ const marker='bm-2026-12-studio';
     assert.deepEqual(violations,[],key+' at '+width);
    }
   }
+  await p.getByRole('radio',{name:'Consider the nearby truck'}).check();
+  assert.match(await p.locator('[data-decision-impact]').textContent(),/10 min early · [$]180/);
+  await p.locator('[data-ops-next]').click();
+  assert.match(await p.locator('[data-ops-plan]').textContent(),/backup assignment/);
+  await p.getByRole('radio',{name:'Keep the booked truck'}).check();
+  assert.match(await p.locator('[data-decision-impact]').textContent(),/55 min late · [$]0/);
+  assert.equal(await p.locator('.ops-plan').isVisible(),false);
+  await p.locator('#tab-cash').click();
+  await p.getByRole('radio',{name:'Assume it arrives by payroll'}).check();
+  assert.match(await p.locator('[data-decision-impact]').textContent(),/Projected buffer: [$]6,000.*Without it: [$]8,000 shortfall/);
+  await p.getByRole('radio',{name:'Not yet confirmed'}).check();
+  assert.match(await p.locator('[data-decision-impact]').textContent(),/Shortfall: [$]8,000/);
+  await p.locator('#tab-freight').click();
   await p.reload();
   assert.equal(await p.locator('#tab-freight').getAttribute('aria-selected'),'true');
   await p.goto(base+'/?demo=payment#example');
@@ -91,6 +104,7 @@ const marker='bm-2026-12-studio';
    await p.goto(base+'/'+slug);
    const download=p.waitForEvent('download');await p.locator('a[download]').click();assert.match((await download).suggestedFilename(),new RegExp(product));
    await p.locator('main a[href="/intake?product='+product+'"]').click();
+   await p.waitForFunction(()=>!document.documentElement.classList.contains('intake-pricing-pending'));
    assert.equal(await p.locator('#intakePersona').inputValue(),product);
   }
   await p.goto(base+'/pricing?product=logistics');

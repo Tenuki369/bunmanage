@@ -13,6 +13,10 @@
   const el=s=>view.querySelector(s);
   const next=el('[data-ops-next]'),reset=el('[data-ops-reset]');
   const panel=el('.ops-plan'),status=el('.ops-status');
+  const compare=el('[data-decision-compare]');
+  const compareOptions=el('[data-decision-options]');
+  const impact=el('[data-decision-impact]');
+  const sample=globalThis.BunManageDecisionSamples;
   let step=0;
   const tablist=document.querySelector('[role=tablist]');
   const tabs=[...tablist.querySelectorAll('[data-stream-tab]')];
@@ -25,11 +29,41 @@
   document.querySelector('[data-stream-open]').hidden=false;
   el('.ops-controls').hidden=false;
 
-  function setPlan(key){
-    const [,title,signal,plan,owner]=plans[key];
-    for(const [id,value] of Object.entries({title,signal,plan,owner}))el('[data-ops-'+id+']').textContent=value;
+  function stage(key,alternate=false){
+    const [,baseTitle,baseSignal,basePlan,owner]=plans[key];
+    const scenario=sample?.compare(key,alternate);
+    const fields={title:scenario?.title??baseTitle,signal:scenario?.signal??baseSignal,plan:scenario?.plan??basePlan,owner};
+    for(const [id,value] of Object.entries(fields))el('[data-ops-'+id+']').textContent=value;
+    impact.replaceChildren();
+    if(scenario){
+      const current=document.createElement('span');
+      current.textContent=scenario.impact;
+      impact.append(current);
+      if(alternate){
+        const compareTo=document.createElement('small');
+        compareTo.textContent=key==='cash'
+          ? 'If the invoice arrives by payroll. Without it: $8,000 shortfall.'
+          : 'If dispatch confirms the nearby truck. Booked truck: 55 min late, no added dispatch cost.';
+        impact.append(compareTo);
+      }
+    }
     step=0;panel.hidden=true;reset.hidden=true;status.textContent='';
     next.hidden=false;next.textContent='See recommended plan';
+  }
+  function setPlan(key){
+    const variant=sample?.variants[key];
+    compareOptions.replaceChildren();
+    compare.hidden=!variant;
+    if(variant){
+      compare.querySelector('legend').textContent=variant.legend;
+      variant.options.forEach((name,index)=>{
+        const label=document.createElement('label'),input=document.createElement('input');
+        input.type='radio';input.name='decision-choice';input.checked=index===0;
+        input.addEventListener('change',()=>stage(key,index===1));
+        label.append(input,document.createTextNode(name));compareOptions.append(label);
+      });
+    }
+    stage(key);
   }
   function fromUrl(){
     const params=new URLSearchParams(location.search);
@@ -76,7 +110,7 @@
     if(!Object.hasOwn(targets,e.key))return;
     e.preventDefault();open(tabs[targets[e.key]].dataset.streamTab,{historyEntry:true,focus:true});
   });
-  document.querySelector('[data-stream-open]').addEventListener('click',e=>{
+  for(const link of document.querySelectorAll('[data-stream-open]'))link.addEventListener('click',e=>{
     if(!plain(e))return;
     e.preventDefault();open(e.currentTarget.dataset.streamOpen,{historyEntry:true,focus:true});
   });
