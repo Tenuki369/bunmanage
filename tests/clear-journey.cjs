@@ -5,7 +5,7 @@ const {serve}=require('./preview-server.cjs');
 const req=x=>require(process.env.BUN_DEPS?path.join(process.env.BUN_DEPS,x):x);
 const {chromium}=req('playwright');
 const routes=['/','/logistics-fleet','/capital-operations','/specialist-work','/pricing','/intake','/integrations','/trust','/packet-demo/'];
-const marker='bm-2026-12-workday';
+const marker='bm-2026-12-shop';
 (async()=>{
  const {base,server}=await serve();
  let browser;
@@ -138,7 +138,7 @@ const marker='bm-2026-12-workday';
   assert.deepEqual(await (await p.request.get(base+'/api/enquiry')).json(),{available:false});
   assert.equal((await p.request.get(base+'/assets/clear-social.png')).status(),200);
   for(const width of [640,1120]){
-   const image=await p.request.get(base+'/assets/bun-workday-'+width+'.webp');
+   const image=await p.request.get(base+'/assets/bun-shop-floor-'+width+'.webp');
    assert.equal(image.status(),200);assert.equal(image.headers()['content-type'],'image/webp');
    assert.ok((await image.body()).length<95000,'photo exceeds budget');
   }
