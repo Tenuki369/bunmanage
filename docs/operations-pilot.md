@@ -4,7 +4,7 @@ The category is AI agents for business operations. Freight is the first pilot ma
 
 ## What the preview proves
 
-Six rule-based examples with fictional data. Each explains the signal, shows a recommendation, names who reviews it, and allows a simulated approval. No LLM, live connection, real messaging, live financial advice, external updates or money movement is enabled. The existing three pilot estimate categories and price bands are unchanged.
+The overview is deliberately short. Six persistent product tabs are individually linkable and each opens one rule-based example with fictional data. Each explains the signal, shows a recommendation, names who reviews it, and allows a simulated approval. No LLM, live connection, real messaging, live financial advice, external updates or money movement is enabled. The existing three pilot estimate categories and price bands are unchanged.
 
 ## What to build first
 

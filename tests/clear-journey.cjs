@@ -5,7 +5,7 @@ const {serve}=require('./preview-server.cjs');
 const req=x=>require(process.env.BUN_DEPS?path.join(process.env.BUN_DEPS,x):x);
 const {chromium}=req('playwright');
 const routes=['/','/logistics-fleet','/capital-operations','/specialist-work','/pricing','/intake','/integrations','/trust','/packet-demo/'];
-const marker='bm-2026-12-ops';
+const marker='bm-2026-12-studio';
 (async()=>{
  const {base,server}=await serve();
  let browser;
@@ -37,9 +37,19 @@ const marker='bm-2026-12-ops';
    await menu.press('Enter');await p.locator('.clear-mobile nav a[href="/#workflows"]').click();
    assert.equal(await p.locator('.clear-mobile nav').isVisible(),false);
   } else {await p.locator('.clear-nav a[href="/#workflows"]').click();}
+  assert.equal(await p.getByRole('tab',{name:'Overview'}).getAttribute('aria-selected'),'true');
+  assert.equal(await p.getByRole('tabpanel').count(),1);
+  await p.getByRole('link',{name:'See the proposed fix'}).click();
+  assert.equal(await p.getByRole('tab',{name:'Cash planning'}).getAttribute('aria-selected'),'true');
+  await p.keyboard.press('ArrowRight');
+  assert.equal(await p.getByRole('tab',{name:'Invoicing'}).getAttribute('aria-selected'),'true');
+  assert.equal(await p.locator('#tab-invoice').evaluate(el=>el===document.activeElement),true);
+  await p.goBack();assert.equal(await p.locator('#tab-cash').getAttribute('aria-selected'),'true');
   for(const key of ['cash','invoice','payment','operations','tracking','freight']){
-   await p.locator('a[data-demo-link='+key+']').click();
-   assert.equal(await p.locator('#ops-scenario').inputValue(),key);
+   await p.locator('#tab-'+key).click();
+   assert.equal(await p.locator('#tab-'+key).getAttribute('aria-selected'),'true');
+   assert.equal(await p.getByRole('tabpanel').count(),1);
+   assert.equal(new URL(p.url()).searchParams.get('stream'),key);
    await p.locator('[data-ops-next]').click();
    assert.ok(await p.locator('.ops-plan').isVisible());
    assert.match(await p.locator('.ops-status').textContent(),/Nothing has been sent/);
@@ -48,13 +58,18 @@ const marker='bm-2026-12-ops';
    assert.equal(await p.locator('[data-ops-reset]').evaluate(b=>document.activeElement===b),true);
    await p.locator('[data-ops-reset]').click();
    assert.equal(await p.locator('.ops-plan').isVisible(),false);
-   await p.goto(base+'/#workflows');
+   if([390,1440].includes(width)){
+    await p.addScriptTag({content:req('axe-core').source});
+    const violations=await p.evaluate(async()=>(await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
+    assert.deepEqual(violations,[],key+' at '+width);
+   }
   }
-  await p.locator('[data-ops-jump]').click();
-  assert.equal(await p.locator('#ops-scenario').evaluate(p=>p===document.activeElement),true);
-  await p.locator('#ops-scenario').selectOption('payment');
   await p.reload();
-  assert.equal(await p.locator('#ops-scenario').inputValue(),'payment');
+  assert.equal(await p.locator('#tab-freight').getAttribute('aria-selected'),'true');
+  await p.goto(base+'/?demo=payment#example');
+  assert.equal(await p.locator('#tab-payment').getAttribute('aria-selected'),'true');
+  await p.locator('#tab-overview').click();
+  assert.equal(await p.locator('main h1').isVisible(),true);
   for(const [slug,product,sample] of [['logistics-fleet','logistics','freight'],['capital-operations','capital','invoice'],['specialist-work','specialist','milestone']]){
    await p.goto(base+'/#workflows');await p.locator('footer a[href="/'+slug+'"]').click();
    const action=p.locator('[data-toggle]');

@@ -128,3 +128,32 @@ a.clear-card:hover{border-color:#669080;background:#fcfdfb}
 .ops-status{color:var(--muted);font-size:.82rem;margin:.6rem 0 0}
 .ops-status:empty{margin:0}
 .clear-hero [data-ops-title]{font-size:clamp(1.55rem,2.8vw,2.55rem)}
+/* A short welcome with persistent, individually deep-linked product views. */
+.stream-bar{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+.stream-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;padding-block:.55rem}
+.stream-tabs [role=tab]{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem .4rem;border:1px solid transparent;border-radius:8px;font-size:.88rem;line-height:1.15;font-weight:650;text-decoration:none;text-align:center;overflow-wrap:normal}
+.stream-tabs [role=tab]:hover{background:var(--soft)}
+.stream-tabs [aria-selected=true]{border-color:#adc2b4;background:#e3ece3;color:var(--green)}
+.studio-welcome{text-align:center;min-height:clamp(420px,69vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:clamp(2.7rem,8vh,7rem)}
+.studio-welcome h1{font-size:clamp(3.1rem,9vw,8rem);letter-spacing:-.075em;line-height:.99;font-weight:620}
+.studio-welcome .clear-eyebrow{margin-bottom:1.25rem}
+.studio-welcome .clear-lede{max-width:49ch;margin:1.5rem auto 0;text-wrap:pretty}
+.studio-welcome .clear-actions{justify-content:center}
+.studio-welcome .clear-note{margin-top:1.1rem}
+.stream-panel{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(1.7rem,5vw,5.5rem);padding-block:clamp(2rem,6vw,6rem)}
+.stream-intro h2{font-size:clamp(2.45rem,5.6vw,5.55rem);font-weight:640}
+.stream-intro .clear-text-link{min-height:44px;display:inline-flex;align-items:center}
+.stream-record [data-ops-title]{font-size:clamp(1.42rem,2.6vw,2.4rem)}
+.stream-record .record-top{background:var(--soft)}
+@media(max-width:680px){
+ .stream-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.18rem;padding-block:.34rem}
+ .stream-tabs [role=tab]{font-size:.77rem;padding-inline:.18rem}
+ .studio-welcome{min-height:480px}
+ .stream-panel{grid-template-columns:1fr;gap:.8rem;padding-block:1.5rem 2.5rem}
+ .stream-intro .clear-actions{margin-top:.35rem}
+}
+.studio-welcome h1{font-size:clamp(2.85rem,7.2vw,6.55rem)}
+.studio-welcome{min-height:clamp(390px,60vh,670px)}
+.studio-preview{display:flex;align-items:center;justify-content:center;gap:.7rem 1.05rem;flex-wrap:wrap;margin-top:1.4rem}
+.studio-preview p{font-weight:660;font-size:.88rem;margin:0}
+@media(max-width:680px){.studio-welcome{padding-block:2.65rem 2.5rem}.studio-preview{flex-direction:column;gap:.55rem}}

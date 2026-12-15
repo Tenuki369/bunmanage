@@ -11,21 +11,77 @@
     freight:['Freight','A late pickup could delay a load and its invoice.','The scheduled trailer is still on another route. A nearby truck is due back in time, but dispatch hasn’t confirmed it.','Draft a backup truck assignment for dispatch, prepare a revised arrival notice, and flag billing to review any resulting extra charges.','Dispatcher']
   });
   const el=s=>view.querySelector(s);
-  const select=el('select'),next=el('[data-ops-next]'),reset=el('[data-ops-reset]');
+  const next=el('[data-ops-next]'),reset=el('[data-ops-reset]');
   const panel=el('.ops-plan'),status=el('.ops-status');
   let step=0;
-  function setPlan(key,replace=false){
-    if(!Object.hasOwn(plans,key))key='cash';
-    select.value=key;
-    const [label,title,signal,plan,owner]=plans[key];
-    for(const [id,value] of Object.entries({kicker:label,title,signal,plan,owner}))el('[data-ops-'+id+']').textContent=value;
+  const tablist=document.querySelector('[role=tablist]');
+  const tabs=[...tablist.querySelectorAll('[data-stream-tab]')];
+  const panels=[...document.querySelectorAll('[id^=stream-][role=tabpanel]'),document.getElementById('stream-overview')];
+  const parking=document.querySelector('[data-demo-parking]');
+  let active='overview';
+  panels.at(-1).setAttribute('role','tabpanel');
+  panels.at(-1).setAttribute('aria-labelledby','tab-overview');
+  tablist.hidden=false;
+  document.querySelector('[data-stream-open]').hidden=false;
+  el('.ops-controls').hidden=false;
+
+  function setPlan(key){
+    const [,title,signal,plan,owner]=plans[key];
+    for(const [id,value] of Object.entries({title,signal,plan,owner}))el('[data-ops-'+id+']').textContent=value;
     step=0;panel.hidden=true;reset.hidden=true;status.textContent='';
     next.hidden=false;next.textContent='See recommended plan';
-    if(replace){const url=new URL(location.href);url.searchParams.set('demo',key);history.replaceState(null,'',url);}
   }
-  el('.ops-select').hidden=false;el('.ops-controls').hidden=false;
-  setPlan(new URLSearchParams(location.search).get('demo'));
-  select.addEventListener('change',()=>setPlan(select.value,true));
+  function fromUrl(){
+    const params=new URLSearchParams(location.search);
+    const stream=params.get('stream')||params.get('demo');
+    return Object.hasOwn(plans,stream)?stream:'overview';
+  }
+  function open(key,{historyEntry=false,focus=false}={}){
+    if(key!=='overview'&&!Object.hasOwn(plans,key))key='overview';
+    const option=document.getElementById('tab-'+key);
+    const panel=document.getElementById('stream-'+key);
+    tabs.forEach(tab=>{
+      tab.setAttribute('aria-selected',String(tab===option));
+      tab.tabIndex=tab===option?0:-1;
+    });
+    panels.forEach(p=>{p.hidden=p!==panel;});
+    panel.tabIndex=0;
+    if(key==='overview')parking.append(view);
+    else if(key!==active||view.parentElement!==panel.querySelector('[data-demo-mount]')){
+      panel.querySelector('[data-demo-mount]').append(view);
+      setPlan(key);
+    }
+    active=key;
+    if(historyEntry){
+      const url=new URL(location.href);
+      url.hash='';url.searchParams.delete('demo');
+      if(key==='overview')url.searchParams.delete('stream');
+      else url.searchParams.set('stream',key);
+      if(url.href!==location.href)history.pushState(null,'',url);
+    }
+    if(focus)option.focus();
+    if(historyEntry && window.scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+  }
+  const plain=e=>!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.button===0;
+  for(const tab of tabs){
+    tab.addEventListener('click',e=>{
+      if(!plain(e))return;
+      e.preventDefault();open(tab.dataset.streamTab,{historyEntry:true,focus:true});
+    });
+  }
+  tablist.addEventListener('keydown',e=>{
+    const index=tabs.indexOf(document.activeElement);
+    if(index<0)return;
+    const targets={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1};
+    if(!Object.hasOwn(targets,e.key))return;
+    e.preventDefault();open(tabs[targets[e.key]].dataset.streamTab,{historyEntry:true,focus:true});
+  });
+  document.querySelector('[data-stream-open]').addEventListener('click',e=>{
+    if(!plain(e))return;
+    e.preventDefault();open(e.currentTarget.dataset.streamOpen,{historyEntry:true,focus:true});
+  });
+  window.addEventListener('popstate',()=>open(fromUrl()));
+  open(fromUrl());
   next.addEventListener('click',()=>{
     if(step===0){
       step=1;panel.hidden=false;reset.hidden=false;next.textContent='Approve in simulation';
@@ -35,9 +91,5 @@
       reset.focus();
     }
   });
-  reset.addEventListener('click',()=>{setPlan(select.value);next.focus();});
-  document.querySelector('[data-ops-jump]').addEventListener('click',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();if(location.hash!=='#example')history.pushState(null,'','#example');select.focus();
-  });
+  reset.addEventListener('click',()=>{setPlan(active);next.focus();});
 })();
