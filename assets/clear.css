@@ -198,3 +198,25 @@ a.clear-card:hover{border-color:#669080;background:#fcfdfb}
 }
 
 .decision-impact small{display:block;margin-top:.22rem;color:var(--muted);font-size:.76rem;font-weight:590}
+/* BUN ties the decisions together. Keep proof close, and detail optional. */
+.bun-ethos{display:inline-flex;align-items:center;gap:.64rem;text-transform:none;letter-spacing:.025em;font-size:.79rem}
+.bun-ethos b{display:inline-grid;place-items:center;width:2.3rem;min-height:1.55rem;background:var(--green);color:#fff;border-radius:5px;font-size:.68rem;letter-spacing:.1em}
+.studio-welcome .clear-note{margin-top:1.05rem}
+.decision-desk{box-shadow:none;border-radius:12px}
+.decision-desk-head{align-items:center;background:#f1f4ee}
+.decision-desk-head>span{background:transparent;border:0;padding:0}
+.decision-row{grid-template-columns:1fr .85rem}
+.stream-record{box-shadow:none}
+.stream-record .record-body{padding:clamp(1rem,2.4vw,1.55rem)}
+.decision-handoff{margin:.65rem 0 1rem;color:var(--muted);font-size:.79rem;line-height:1.5}
+.decision-handoff span{margin-right:.35rem}.decision-handoff strong{color:var(--green)}
+.decision-evidence{margin:.7rem 0;color:var(--muted);font-size:.84rem}
+.decision-evidence summary{min-height:44px;cursor:pointer;color:var(--green);font-weight:650;padding-block:.65rem}
+.decision-evidence p{margin:0 0 .8rem;line-height:1.5}
+.decision-compare{border-radius:7px;margin-bottom:.65rem}
+.decision-impact{border-top:1px solid #dce4dd;padding-top:.55rem}
+.ops-controls .record-action{background:var(--green);color:#fff;border:1px solid var(--green)}
+.ops-controls .record-action:hover{background:#29594b;color:#fff}
+.stream-record#example{scroll-margin-top:4.5rem}
+.decision-evidence{margin:.65rem 0 .85rem;line-height:1.45}
+@media(max-width:680px){.stream-record#example{scroll-margin-top:6.6rem}}

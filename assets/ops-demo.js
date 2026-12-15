@@ -10,6 +10,14 @@
     tracking:['Order tracking','A customer order is likely to miss its promised date.','A critical component is due one day after the customer’s promised ship date. There’s no confirmed alternate source.','Ask procurement to confirm the revised arrival, prepare a customer update, and route it to the account owner for review.','Account owner'],
     freight:['Freight','A late pickup could delay a load and its invoice.','The scheduled trailer is still on another route. A nearby truck is due back in time, but dispatch hasn’t confirmed it.','Draft a backup truck assignment for dispatch, prepare a revised arrival notice, and flag billing to review any resulting extra charges.','Dispatcher']
   });
+  const handoffs=Object.freeze({
+    cash:'Accounts receivable → Finance',
+    invoice:'Service delivery → Billing',
+    payment:'Purchasing → Accounts payable',
+    operations:'Scheduling → Field team',
+    tracking:'Procurement → Customer team',
+    freight:'Dispatch → Tracking → Billing'
+  });
   const el=s=>view.querySelector(s);
   const next=el('[data-ops-next]'),reset=el('[data-ops-reset]');
   const panel=el('.ops-plan'),status=el('.ops-status');
@@ -26,13 +34,13 @@
   panels.at(-1).setAttribute('role','tabpanel');
   panels.at(-1).setAttribute('aria-labelledby','tab-overview');
   tablist.hidden=false;
-  document.querySelector('[data-stream-open]').hidden=false;
+
   el('.ops-controls').hidden=false;
 
   function stage(key,alternate=false){
     const [,baseTitle,baseSignal,basePlan,owner]=plans[key];
     const scenario=sample?.compare(key,alternate);
-    const fields={title:scenario?.title??baseTitle,signal:scenario?.signal??baseSignal,plan:scenario?.plan??basePlan,owner};
+    const fields={title:scenario?.title??baseTitle,signal:scenario?.signal??baseSignal,plan:scenario?.plan??basePlan,owner,handoff:handoffs[key]};
     for(const [id,value] of Object.entries(fields))el('[data-ops-'+id+']').textContent=value;
     impact.replaceChildren();
     if(scenario){
@@ -48,10 +56,11 @@
       }
     }
     step=0;panel.hidden=true;reset.hidden=true;status.textContent='';
-    next.hidden=false;next.textContent='See recommended plan';
+    next.hidden=false;next.textContent='Review the action';
   }
   function setPlan(key){
     const variant=sample?.variants[key];
+
     compareOptions.replaceChildren();
     compare.hidden=!variant;
     if(variant){
@@ -116,12 +125,13 @@
   });
   window.addEventListener('popstate',()=>open(fromUrl()));
   open(fromUrl());
+  if(location.hash==='#example'&&active!=='overview')view.scrollIntoView({block:'start'});
   next.addEventListener('click',()=>{
     if(step===0){
-      step=1;panel.hidden=false;reset.hidden=false;next.textContent='Approve in simulation';
-      status.textContent='Plan ready for review. Nothing has been sent.';
+      step=1;panel.hidden=false;reset.hidden=false;next.textContent='Mark reviewed (demo)';
+      status.textContent='Nothing has been sent.';
     }else{
-      step=2;next.hidden=true;status.textContent='Approved in the simulation only. Nothing was sent or changed.';
+      step=2;next.hidden=true;status.textContent='Marked reviewed in the simulation only. Nothing was sent or changed.';
       reset.focus();
     }
   });

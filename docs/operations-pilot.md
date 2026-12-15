@@ -1,6 +1,6 @@
 # BunManage: cross-business operations agents
 
-The category is AI agents for business operations. Freight is the first pilot market, not the product boundary. Receipt and approval evidence support decisions; they are not the product. A mature freight system is a coverage benchmark, not a claim of parity.
+BUN means Business Utility Network. BunManage is the decision layer for work that crosses teams: show what changed, what it affects, and who acts next. Agents prepare actions; people decide. The category is AI agents for business operations. Freight is the first pilot market, not the product boundary. Receipt and approval evidence support decisions; they are not the product. A mature freight system is a coverage benchmark, not a claim of parity.
 
 ## What the preview proves
 
