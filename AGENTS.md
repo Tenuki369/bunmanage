@@ -1,6 +1,6 @@
 # BunManage changes
 
-BunManage's live public offer is early-access workflow pilots. Lead with “Know what’s ready before finance acts.” Show three sample handoffs: approval to finance review, proof of delivery to billing review, and milestone acceptance to payment review. Money Room, Move Room, and Make Room can be demo labels. They are not claims of production integrations, automatic verification, audit certification, custody, or settlement.
+BunManage's live public offer is early-access workflow pilots. Lead with a plain-language bill-or-pay outcome and name what the product tracks. Show three sample handoffs: approval to finance review, proof of delivery to billing review, and milestone acceptance to payment review. Money Room, Move Room, and Make Room can be demo labels. They are not claims of production integrations, automatic verification, audit certification, custody, or settlement.
 
 - Branch each stream from the same production baseline, one worktree per branch. Write only the files assigned to your stream. Changes needing a shared file go through the integration owner.
 - This is a static HTML/CSS/JS site with Vercel routes and Node handlers. Do not assume Next.js, Tailwind, a database, or a src/ tree. Document new dependencies and justify them before adding them.
